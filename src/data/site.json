@@ -420,5 +420,15 @@
       "h": 1172,
       "alt": "Information desk in the PDH lobby"
     }
+  },
+  "cta": {
+    "_note": "Calls to action shared by every page. 'trust' states only facts PDH publishes (booking channels on /book/, HMO acceptance, ER hours). 'proof' is a patient comment from the Patient Stories carousel on pdh.com.ph.",
+    "heading": "Ready for your visit?",
+    "primary": "Book an appointment",
+    "trust": "Book by phone, Messenger or email. HMO accepted. Emergency Room open 24/7.",
+    "proof": {
+      "quote": "So far, PDH has been very convenient for me, and the healthcare staff are all kind and accommodating. I’m also truly thankful for my doctor’s excellent care and service.",
+      "by": "PDH patient"
+    }
   }
 }

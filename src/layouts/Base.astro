@@ -7,6 +7,7 @@ import { site, hospitalJsonLd } from '../lib/data';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Kriss from '../components/Kriss.astro';
+import NextStep from '../components/NextStep.astro';
 
 interface Props {
   title: string;
@@ -14,8 +15,10 @@ interface Props {
   /** Extra JSON-LD objects for this page (e.g. Physician). */
   jsonLd?: object[];
   noindex?: boolean;
+  /** Closing call-to-action band: 'book' (default), 'call' on the booking page, false to leave it out. */
+  nextStep?: 'book' | 'call' | false;
 }
-const { title, description, jsonLd = [], noindex = false } = Astro.props;
+const { title, description, jsonLd = [], noindex = false, nextStep = 'book' } = Astro.props;
 const fullTitle = title === site.name ? title : `${title} | ${site.name}`;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const siteUrl = Astro.site?.href ?? '/';
@@ -48,6 +51,7 @@ const ld = [hospitalJsonLd(siteUrl), ...jsonLd];
     <Header />
     <main id="main" tabindex="-1">
       <slot />
+      {nextStep && <NextStep variant={nextStep} />}
     </main>
     <Footer />
     <Kriss />

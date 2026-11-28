@@ -1,0 +1,50 @@
+---
+// Closing band on every page: one primary action, a quieter second one, a short line of true
+// reassurance under the button and a real patient quote beside it. Everything comes from the data files.
+import { site } from '../lib/data';
+import Icon from './Icon.astro';
+interface Props { variant?: 'book' | 'call'; }
+// 'call' is for the booking page itself, where "Book an appointment" would point at the same page.
+const { variant = 'book' } = Astro.props;
+const info = site.phones.information;
+const proof = site.cta.proof;
+---
+<section class="section section-strong next-step" aria-labelledby="next-step-h">
+  <div class="container next-step_grid">
+    <div>
+      <h2 id="next-step-h" class="next-step_h">{site.cta.heading}</h2>
+      <p class="next-step_p">{site.address.full}</p>
+      <div class="actions next-step_actions">
+        {variant === 'book'
+          ? <a class="btn btn-accent btn-lg" href="/book/"><Icon name="calendar" /> {site.cta.primary}</a>
+          : <a class="btn btn-accent btn-lg" href={`tel:${info.tel}`}><Icon name="phone" /> Call Information</a>}
+        {variant === 'book'
+          ? <a class="btn btn-outline btn-lg" href={`tel:${info.tel}`}><Icon name="phone" /> Call Information</a>
+          : <a class="btn btn-outline btn-lg" href="/doctors/"><Icon name="search" /> Find a doctor</a>}
+      </div>
+      <p class="next-step_trust">{site.cta.trust}</p>
+      <p class="next-step_more"><a href="/contact/#directions">Get directions and parking <Icon name="arrow" /></a></p>
+    </div>
+    <figure class="next-step_proof">
+      <blockquote>“{proof.quote}”</blockquote>
+      <figcaption>{proof.by}</figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .next-step { border-radius: var(--radius); margin: 0 var(--gutter) 24px; }
+  .next-step_grid { display: grid; gap: 28px; align-items: center; }
+  @media (min-width: 900px) { .next-step_grid { grid-template-columns: 1.2fr 1fr; gap: 56px; } }
+  .next-step_h { font-size: clamp(1.7rem, 1.2rem + 2vw, 2.6rem); line-height: 1.08; letter-spacing: -0.03em; margin: 0 0 8px; color: inherit; }
+  .next-step_p { margin: 0; opacity: 0.9; }
+  .next-step_actions { margin-top: 20px; }
+  .next-step .btn-outline { color: inherit; }
+  .next-step_trust { margin: 14px 0 0; font-size: 0.92rem; opacity: 0.92; }
+  .next-step_more { margin: 10px 0 0; }
+  .next-step_more a { color: inherit; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
+  .next-step_more :global(svg) { width: 18px; height: 18px; }
+  .next-step_proof { margin: 0; padding: 22px 24px; border-radius: var(--radius); background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18); }
+  .next-step_proof blockquote { margin: 0; font-size: 1.1rem; line-height: 1.45; }
+  .next-step_proof figcaption { margin-top: 12px; font-size: 0.88rem; opacity: 0.85; }
+</style>

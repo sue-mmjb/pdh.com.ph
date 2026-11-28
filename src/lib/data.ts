@@ -77,6 +77,7 @@ export function groupByFloor(list: Service[]) {
 }
 /** Services grouped by what a patient needs (categories from services.json), in that order. */
 export const serviceCategories = servicesData.categories;
+export const plannerNeeds: { id: string; label: string; slug?: string; href?: string; place?: string; hours?: string; cta: string }[] = servicesData.planner.needs;
 export function groupByCategory(list: Service[]) {
   return serviceCategories.map((c) => ({ ...c, list: list.filter((s) => s.category === c.id) })).filter((g) => g.list.length > 0);
 }

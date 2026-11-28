@@ -744,5 +744,62 @@
       "name": "Admission and patient support",
       "blurb": "Admitting, records and help during your stay."
     }
-  ]
+  ],
+  "planner": {
+    "_note": "Choices for the Plan your visit tool. Each points at a service in this file (its floor, hours and number are read from there) or, for packages, at the Packages page.",
+    "needs": [
+      {
+        "id": "doctor",
+        "label": "See a doctor",
+        "slug": "outpatient-clinics",
+        "href": "/doctors/",
+        "cta": "Find a doctor"
+      },
+      {
+        "id": "lab",
+        "label": "Laboratory test",
+        "slug": "laboratory",
+        "cta": "See Laboratory details"
+      },
+      {
+        "id": "imaging",
+        "label": "X-ray, CT scan or ultrasound",
+        "slug": "radiology",
+        "cta": "See Radiology details"
+      },
+      {
+        "id": "heart",
+        "label": "Heart tests (ECG, echo)",
+        "slug": "multi-diagnostic-center",
+        "cta": "See heart test details"
+      },
+      {
+        "id": "dialysis",
+        "label": "Dialysis",
+        "slug": "hemodialysis-center",
+        "cta": "See dialysis details"
+      },
+      {
+        "id": "therapy",
+        "label": "Physical therapy",
+        "slug": "physical-medicine-rehabilitation",
+        "cta": "See rehabilitation details"
+      },
+      {
+        "id": "package",
+        "label": "Health package",
+        "href": "/packages/",
+        "place": "Booked through Information",
+        "hours": "See each package for its schedule",
+        "cta": "See packages and prices"
+      },
+      {
+        "id": "admit",
+        "label": "Being admitted",
+        "slug": "admitting",
+        "href": "/rooms-facilities/",
+        "cta": "See rooms and admission"
+      }
+    ]
+  }
 }

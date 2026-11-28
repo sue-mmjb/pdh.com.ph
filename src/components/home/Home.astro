@@ -11,6 +11,7 @@ import Sample from '../Sample.astro';
 import Icon from '../Icon.astro';
 import Placeholder from '../Placeholder.astro';
 import HmoMarquee from '../HmoMarquee.astro';
+import VisitPlanner from '../VisitPlanner.astro';
 
 const er = site.phones.emergency;
 const info = site.phones.information;
@@ -55,18 +56,18 @@ const faqs = [
       <div class="cp-hero_cardwrap cp-reveal">
         <div class="cp-hero_card">
           <form class="cp-hero_search" action="/doctors/" method="get" role="search">
-            <label class="cp-hero_lbl" for="hero-q">Find a doctor</label>
+            <label class="cp-hero_lbl" for="hero-q">Looking for a doctor?</label>
             <div class="cp-hero_row">
               <div class="cp-hero_field"><Icon name="search" /><input id="hero-q" name="q" type="search" list="hero-doc-suggest" placeholder="Name or specialty" autocomplete="off" /></div>
-              <button class="btn btn-primary cp-hero_btn" type="submit">Search</button>
+              <button class="btn btn-primary cp-hero_btn" type="submit"><span class="cp-hero_btn_s">Find</span><span class="cp-hero_btn_l">Find a doctor</span></button>
             </div>
             <datalist id="hero-doc-suggest"><option value="Cardiology"></option><option value="Pediatrics"></option><option value="Obstetrics & Gynecology"></option><option value="Internal Medicine"></option><option value="Dermatology"></option><option value="ENT"></option><option value="Ophthalmology"></option><option value="Orthopedic Surgery"></option><option value="Neurology"></option><option value="Nephrology"></option><option value="Pulmonology"></option><option value="Gastroenterology"></option><option value="Endocrinology"></option><option value="Oncology"></option><option value="Urology"></option><option value="Dentistry"></option><option value="General Surgery"></option><option value="Family Medicine"></option><option value="Rehabilitation"></option><option value="Radiology"></option></datalist>
           </form>
           <form class="cp-hero_search" action="/services/" method="get" role="search">
-            <label class="cp-hero_lbl" for="hero-s">Find a service</label>
+            <label class="cp-hero_lbl" for="hero-s">Need a test or service?</label>
             <div class="cp-hero_row">
               <div class="cp-hero_field"><Icon name="search" /><input id="hero-s" name="q" type="search" list="hero-svc-suggest" placeholder="Service or need" autocomplete="off" /></div>
-              <button class="btn btn-accent cp-hero_btn" type="submit">Search</button>
+              <button class="btn btn-primary cp-hero_btn" type="submit"><span class="cp-hero_btn_s">Find</span><span class="cp-hero_btn_l">Find a service</span></button>
             </div>
             <datalist id="hero-svc-suggest"><option value="Emergency Room"></option><option value="Laboratory"></option><option value="Radiology"></option><option value="Pharmacy"></option><option value="Hemodialysis"></option><option value="Physical Medicine and Rehabilitation"></option><option value="Eye Center"></option><option value="Dental Services"></option><option value="OB Ultrasound"></option><option value="Multi-Diagnostic Center"></option><option value="ICU"></option><option value="NICU"></option><option value="Admitting"></option><option value="Medical Records"></option><option value="Animal Bite Center"></option><option value="Nuclear Medicine"></option></datalist>
           </form>
@@ -83,9 +84,10 @@ const faqs = [
           <span class="cp-faces_txt"><span class="cp-faces_main"><strong>{doctors.length} doctors</strong> <Icon name="arrow" /></span><span class="cp-faces_sub">in the directory, with clinic days and room numbers</span></span>
         </a>
         <div class="actions cp-reveal">
-          <a class="btn btn-outline" href="/book/"><Icon name="calendar" /> How to book</a>
+          <a class="btn btn-accent" href="/book/"><Icon name="calendar" /> {site.cta.primary}</a>
           <a class="btn btn-ghost" href="/services/">Services and hours <Icon name="arrow" /></a>
         </div>
+        <p class="cp-trust cp-reveal">{site.cta.trust}</p>
       </div>
     </div>
     <div class="container cp-people cp-reveal" aria-label="People of PDH">
@@ -112,6 +114,9 @@ const faqs = [
       </div>
     </div>
   </section>
+
+  <!-- Plan your visit: the interactive tool -->
+  <VisitPlanner />
 
   <!-- 4 · Alagang PDH ako: PDH's own slogan and video. The Vimeo player loads only after a press on Play
        (click-to-load, dnt=1), so the page itself loads nothing from Vimeo. Decision: Sue, 25 Nov 2026. -->
@@ -171,8 +176,8 @@ const faqs = [
           <p class="cp-sub" style="margin-bottom:8px">HMO Hub, Ground Floor. PhilHealth-accredited.</p>
           <ScheduleTable rows={serviceScheduleRows(hmo.hub.hours)} compact />
           <div class="actions">
-            <a class="btn btn-primary" href="/hmo-philhealth/">How it works</a>
-            <a class="btn btn-outline" href={hmo.hub.onlineApproval.url} target="_blank" rel="noopener">Online approval</a>
+            <a class="btn btn-primary" href="/hmo-philhealth/">See how HMO approval works</a>
+            <a class="btn btn-outline" href={hmo.hub.onlineApproval.url} target="_blank" rel="noopener">Request approval online</a>
           </div>
         </div>
       </div>
@@ -198,6 +203,7 @@ const faqs = [
           </a>
         ))}
       </div>
+      <p style="margin-top:20px"><a class="btn btn-primary" href="/packages/">See all packages and prices <Icon name="arrow" /></a></p>
     </div>
   </section>
 
@@ -226,13 +232,14 @@ const faqs = [
       <p class="eyebrow" style="color:var(--pdh-orange)">{site.stories[0].series}</p>
       <p class="cp-quote">“{site.stories[0].quote}”</p>
       <p class="small" style="opacity:.85">{site.stories[0].by} · <a href={site.stories[0].url} target="_blank" rel="noopener" style="color:inherit">Read the story</a></p>
+      <p style="margin:20px 0 0"><a class="btn btn-accent" href="/doctors/"><Icon name="search" /> Find your doctor</a></p>
     </div>
   </section>
 
   <!-- 10 · FAQ -->
   <section class="cp-sec">
     <div class="container cp-two">
-      <div><p class="eyebrow">FAQs</p><h2 class="cp-h2">Before you come.</h2></div>
+      <div><p class="eyebrow">FAQs</p><h2 class="cp-h2">Before you come.</h2><p class="cp-sub">Still have a question? Talk to a person.</p><div class="actions"><a class="btn btn-primary" href={`tel:${info.tel}`}><Icon name="phone" /> Call Information</a><a class="btn btn-outline" href={site.social.messenger.url} target="_blank" rel="noopener"><Icon name="message" /> Message PDH</a></div></div>
       <div>
         {faqs.map((f, i) => (
           <details class="acc" open={i === 0}><summary>{f.q}</summary><div class="body">{f.a}</div></details>
@@ -244,24 +251,13 @@ const faqs = [
   <!-- 11 · News -->
   <section class="cp-sec cp-sec_tight">
     <div class="container cp-two">
-      <div><p class="eyebrow">PDH News</p><h2 class="cp-h2" style="font-size:1.6rem">From the community.</h2><p><a class="btn btn-outline btn-sm" href="/news/">Go to PDH News</a></p></div>
+      <div><p class="eyebrow">PDH News</p><h2 class="cp-h2" style="font-size:1.6rem">From the community.</h2><p><a class="btn btn-outline btn-sm" href="/news/">Read PDH news <Icon name="arrow" /></a></p></div>
       <ul class="cp-news">
         {news.items.slice(0, 4).map((n) => <li><time datetime={n.date}>{formatDate(n.date)}</time><a href={n.url} target="_blank" rel="noopener">{n.title}</a></li>)}
       </ul>
     </div>
   </section>
 
-  <!-- 12 · Closing band -->
-  <section class="cp-sec section-strong cp-close">
-    <div class="container">
-      <h2 class="cp-h2" style="color:inherit">Ready for your visit?</h2>
-      <p style="opacity:.85">{site.address.full} · Information <a href={`tel:${info.tel}`} style="color:inherit">{info.display}</a> <ToConfirm note={info.note} /> · <a href={`mailto:${site.emails.info}`} style="color:inherit">{site.emails.info}</a></p>
-      <div class="actions">
-        <a class="btn btn-accent btn-lg" href="/book/">How to book</a>
-        <a class="btn btn-outline btn-lg" href="/contact/#directions">Directions &amp; parking</a>
-      </div>
-    </div>
-  </section>
 </div>
 
 <script>
@@ -355,6 +351,10 @@ const faqs = [
   .cp-hero_field:focus-within { border-color: var(--pdh-teal); box-shadow: 0 0 0 3px rgba(0,163,165,0.18); }
   .cp-hero_btn { flex: none; border-radius: 14px; min-height: 48px; padding-inline: 14px; }
   .cp-hero_more .actions { gap: 8px 4px; }
+  .cp-trust { margin: 10px 0 0; font-size: 0.9rem; color: var(--ink-soft); }
+  .cp-hero_btn_l { display: none; }
+  /* the full wording shows wherever the field beside it still has room for its hint */
+  @media (min-width: 560px) and (max-width: 1199px), (min-width: 1560px) { .cp-hero_btn_s { display: none; } .cp-hero_btn_l { display: inline; } }
   .cp-hero_more .btn-ghost { padding-left: 10px; }
   .cp-hero_now { margin-top: 2px; padding: 12px 16px; background: #fff; border-radius: 16px; border: 1px solid var(--line); display: grid; gap: 8px; justify-items: start; }
   .cp-hero_now_p { margin: 0; font-size: 0.9rem; color: var(--ink); display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; }
@@ -458,8 +458,4 @@ const faqs = [
   .cp-news time { font-size: 0.85rem; color: var(--ink-soft); padding-top: 2px; }
   .cp-news a { color: inherit; text-decoration: none; font-weight: 500; }
   .cp-news a:hover { text-decoration: underline; }
-  .cp-close { text-align: center; }
-  .cp-close .cp-h2 { margin-left: auto; margin-right: auto; }
-  .cp-close .actions { justify-content: center; margin-top: 20px; }
-  .cp-close .btn-outline { color: inherit; }
 </style>

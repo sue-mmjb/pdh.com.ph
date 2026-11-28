@@ -1,0 +1,122 @@
+---
+// "Plan your visit": two taps (what you are coming for, how you will pay) give the place, hours,
+// number to call and what to do about payment. Logistics only: it never asks about symptoms and
+// stores nothing. Every answer is read from the data files; without JavaScript all plans are listed.
+import { site, hmo, services, serviceScheduleRows, plannerNeeds } from '../lib/data';
+import Icon from './Icon.astro';
+
+const info = site.phones.information;
+const phones = site.phones as Record<string, { display: string; tel: string }>;
+const plans = plannerNeeds.map((n) => {
+  const s = n.slug ? services.find((x) => x.slug === n.slug) : undefined;
+  const dept = s?.phoneKey ? phones[s.phoneKey] : null;
+  return {
+    ...n,
+    place: s ? `${s.name}${s.location ? `, ${s.location}` : ''}` : n.place,
+    hours: s ? serviceScheduleRows(s.hours).map((r) => (r.days ? `${r.days}: ${r.time}` : r.time)).join(' · ') : n.hours,
+    call: dept ?? (s?.contactLocal ? { display: `${site.phones.trunk.display}, ${s.contactLocal}`, tel: site.phones.trunk.tel } : info),
+    href: n.href ?? `/services/${n.slug}/`,
+  };
+});
+const hubHours = serviceScheduleRows(hmo.hub.hours).map((r) => `${r.days} ${r.time}`).join('; ');
+const pays = [
+  { id: 'hmo', label: 'HMO', text: `Go to the ${hmo.hub.name} on the ${hmo.hub.location} (${hubHours}) with your HMO card, a valid ID and your doctor’s request, or request approval online before you come.`, link: { href: hmo.hub.onlineApproval.url, label: 'Request HMO approval online', external: true } },
+  { id: 'philhealth', label: 'PhilHealth', text: `PDH is PhilHealth-accredited. Call Information at ${info.display} to ask what to bring for your benefit.`, link: { href: '/hmo-philhealth/', label: 'HMO and PhilHealth help', external: false } },
+  { id: 'cash', label: 'Cash or card', text: `PDH accepts ${site.payment.filter((p) => !/hmo/i.test(p)).join(', ')}.`, link: null },
+];
+---
+<section class="section vp" aria-labelledby="vp-h" data-vp>
+  <div class="container">
+    <p class="eyebrow">Plan your visit</p>
+    <h2 id="vp-h" class="vp_h">Know where to go before you leave home.</h2>
+    <p class="muted vp_sub">Two quick choices. You get the floor, the hours and the number to call.</p>
+
+    <div class="card vp_card">
+      <p class="vp_step" data-vp-step aria-live="polite">Step 1 of 2</p>
+      <fieldset class="vp_set">
+        <legend>What are you coming for?</legend>
+        <div class="vp_opts">
+          {plans.map((p) => <button type="button" class="vp_opt" data-vp-need={p.id} aria-pressed="false">{p.label}</button>)}
+        </div>
+      </fieldset>
+      <fieldset class="vp_set" data-vp-payset hidden>
+        <legend>How will you pay?</legend>
+        <div class="vp_opts">
+          {pays.map((p) => <button type="button" class="vp_opt" data-vp-pay={p.id} aria-pressed="false">{p.label}</button>)}
+        </div>
+      </fieldset>
+
+      <div class="vp_result" data-vp-result aria-live="polite">
+        {plans.map((p) => (
+          <div class="vp_plan" data-vp-plan={p.id} hidden>
+            <h3>{p.label}</h3>
+            <dl class="vp_dl">
+              <dt>Where</dt><dd>{p.place}</dd>
+              <dt>Hours</dt><dd>{p.hours}</dd>
+              <dt>Call</dt><dd><a href={`tel:${p.call.tel}`}>{p.call.display}</a></dd>
+              {pays.map((pay) => (
+                <div class="vp_pay" data-vp-note={pay.id} hidden>
+                  <dt>Paying by {pay.label}</dt>
+                  <dd>{pay.text}{pay.link && <> <a href={pay.link.href} target={pay.link.external ? '_blank' : undefined} rel={pay.link.external ? 'noopener' : undefined}>{pay.link.label}</a></>}</dd>
+                </div>
+              ))}
+            </dl>
+            <div class="actions">
+              <a class="btn btn-accent" href={p.href}>{p.cta} <Icon name="arrow" /></a>
+              <a class="btn btn-outline" href={`tel:${p.call.tel}`}><Icon name="phone" /> Call now</a>
+            </div>
+          </div>
+        ))}
+      </div>
+      <p class="small muted vp_er">Emergency? Do not plan, come in or call the ER: <a href={`tel:${site.phones.emergency.tel}`}>{site.phones.emergency.display}</a>.</p>
+    </div>
+  </div>
+</section>
+
+<noscript><style>[data-vp-plan], [data-vp-note], [data-vp-payset] { display: block !important; } [data-vp-step] { display: none; }</style></noscript>
+
+<script is:inline>
+  (function () {
+    var root = document.querySelector('[data-vp]'); if (!root) return;
+    var step = root.querySelector('[data-vp-step]'), payset = root.querySelector('[data-vp-payset]');
+    var need = null, pay = null;
+    function press(sel, attr, val) { Array.prototype.forEach.call(root.querySelectorAll(sel), function (b) { b.setAttribute('aria-pressed', b.getAttribute(attr) === val ? 'true' : 'false'); }); }
+    function render() {
+      Array.prototype.forEach.call(root.querySelectorAll('[data-vp-plan]'), function (p) {
+        var on = p.getAttribute('data-vp-plan') === need; p.hidden = !on;
+        if (on) Array.prototype.forEach.call(p.querySelectorAll('[data-vp-note]'), function (n) { n.hidden = n.getAttribute('data-vp-note') !== pay; });
+      });
+      payset.hidden = !need;
+      step.textContent = !need ? 'Step 1 of 2' : !pay ? 'Step 2 of 2' : 'Your plan is ready';
+    }
+    root.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('.vp_opt'); if (!b) return;
+      if (b.hasAttribute('data-vp-need')) { need = b.getAttribute('data-vp-need'); press('[data-vp-need]', 'data-vp-need', need); }
+      else { pay = b.getAttribute('data-vp-pay'); press('[data-vp-pay]', 'data-vp-pay', pay); }
+      render();
+    });
+  })();
+</script>
+
+<style>
+  .vp_h { font-size: clamp(1.8rem, 1.2rem + 2.4vw, 3rem); line-height: 1.05; letter-spacing: -0.035em; font-weight: 600; max-width: 20ch; margin: 0 0 8px; }
+  .vp_sub { max-width: 60ch; margin: 0 0 20px; }
+  .vp_card { padding: 22px; max-width: 980px; }
+  .vp_step { margin: 0 0 12px; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--pdh-teal-text); }
+  .vp_set { border: 0; padding: 0; margin: 0 0 18px; min-width: 0; }
+  .vp_set legend { padding: 0; margin-bottom: 10px; font-family: var(--font-head); font-weight: 600; font-size: 1.15rem; color: var(--heading); }
+  .vp_opts { display: flex; flex-wrap: wrap; gap: 8px; }
+  .vp_opt { min-height: 44px; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--ink); font: inherit; font-weight: 600; font-size: 0.95rem; cursor: pointer; transition: background 0.15s, border-color 0.15s; }
+  .vp_opt:hover { border-color: var(--pdh-teal); }
+  .vp_opt[aria-pressed="true"] { background: var(--pdh-teal-deep, #005c5e); border-color: var(--pdh-teal-deep, #005c5e); color: #fff; }
+  .vp_opt:focus-visible { outline: 3px solid var(--pdh-orange); outline-offset: 2px; }
+  .vp_plan { margin-top: 4px; padding: 18px; border-radius: var(--radius); background: var(--bg-soft); }
+  .vp_plan h3 { margin: 0 0 10px; font-size: 1.25rem; }
+  .vp_dl { display: grid; grid-template-columns: 1fr; gap: 2px 16px; margin: 0 0 16px; }
+  .vp_dl dt { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft); margin-top: 8px; }
+  .vp_dl dd { margin: 0; }
+  .vp_pay { display: contents; }
+  .vp_pay[hidden] { display: none; }
+  @media (min-width: 720px) { .vp_dl { grid-template-columns: 150px 1fr; align-items: baseline; } .vp_dl dt { margin-top: 6px; } .vp_dl dd { margin-top: 6px; } }
+  .vp_er { margin: 14px 0 0; }
+</style>

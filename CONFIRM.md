@@ -122,3 +122,10 @@ Every item here shows a visible `[TO CONFIRM]` or `Sample` marker on the prototy
 - Doctor contact numbers: 107 doctor pages on the current site end with a cut-off "local 2". The prototype shows the trunk line only for those doctors; PDH to supply the full local numbers.
 - ER and Admitting service cards now show their own lines from PDH's Contact page (8776 0645 local 8106; 8776 0646 local 8728). Other departments show the trunk line until PDH supplies verified numbers.
 - Noon times written "12:00nn" / "12:30NN" on the current site are shown as "12:00 PM" / "12:30 PM".
+
+## Calls to action and engagement (28 Nov 2026)
+
+- Trust line under the booking buttons: "Book by phone, Messenger or email. HMO accepted. Emergency Room open 24/7." All three come from PDH's own pages; PDH to confirm the wording.
+- Patient quote beside the closing action is an anonymous comment from PDH's Patient Stories carousel, credited as "PDH patient". PDH to confirm it may be reused.
+- Plan your visit tool: the payment answer for "Cash or card" lists Cash, GCash, Credit card and Debit card, which PDH's package banners state. PDH to confirm these apply hospital-wide. The PhilHealth answer only says PDH is accredited and to call Information.
+- Not built, pending PDH: WhatsApp or Viber contact (no number published), response-time promises, review ratings or patient counts (none published), and any measurement of clicks (needs analytics, which the project rules exclude).
