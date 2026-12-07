@@ -511,23 +511,23 @@ body::before { content: ""; position: fixed; inset: -6%; z-index: -1; pointer-ev
 /* ---------- Premium finish (9 Dec 2026, Sue: must not look cheap) ----------
    Deeper teal glass for the header, a fine warm hairline instead of the thick orange rule, small tracked
    labels, lighter headline weight, softer layered shadows and hairline card borders. */
-:root { --shell-deep: linear-gradient(100deg, #0a5154 0%, #0c666a 55%, #108083 100%); --hair: rgba(240, 205, 160, 0.7); --shadow: 0 1px 1px rgba(0, 60, 62, 0.04), 0 22px 44px -22px rgba(0, 60, 62, 0.26); }
-.site-header .bar { background: var(--shell-deep); border-bottom: 1px solid var(--hair); box-shadow: 0 14px 34px -14px rgba(0, 50, 52, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12); }
+:root { --shell-deep: linear-gradient(100deg, #00a3a5 0%, #12adab 55%, #2bb9b4 100%); --hair: rgba(240, 205, 160, 0.7); --shadow: 0 1px 1px rgba(0, 60, 62, 0.04), 0 22px 44px -22px rgba(0, 60, 62, 0.26); }
+.site-header .bar { background: var(--shell-deep); border-bottom: 1px solid var(--hair); box-shadow: 0 14px 30px -16px rgba(0, 120, 122, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.2); }
 .eyebrow { text-transform: uppercase; letter-spacing: 0.16em; font-size: 0.72rem; font-weight: 600; color: var(--pdh-teal-text); }
 h1, h2, .cp-h1, .cp-h2, .vp_h, .next-step_h { font-weight: 500; }
 .card { border: 1px solid rgba(0, 92, 94, 0.1); border-radius: 20px; box-shadow: var(--shadow); }
 .btn { letter-spacing: 0.01em; }
-.btn-primary { background: linear-gradient(180deg, #0b7a7d 0%, #075c5f 100%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 8px 18px -8px rgba(0, 72, 74, 0.5); }
-.btn-primary:hover { background: linear-gradient(180deg, #096b6e 0%, #064e51 100%); }
+.btn-primary { background: linear-gradient(180deg, #009093 0%, #007c7e 100%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 8px 18px -8px rgba(0, 124, 126, 0.5); }
+.btn-primary:hover { background: linear-gradient(180deg, #00858a 0%, #006f71 100%); }
 .btn-accent { background: linear-gradient(180deg, #ff8a2b 0%, #f26b00 100%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 8px 18px -8px rgba(200, 86, 0, 0.55); }
 .btn-outline { border-width: 1px; }
 
 /* Phone menu, stretched (Sue: not crowded, easy for elderly patients): the rail runs the full height of the
    screen so each of its 11 buttons is tall, with larger icons and labels, and fine dividers between groups. */
 @media (max-width: 899px) {
-  :root { --rail-w: 68px; --shell: rgba(9, 84, 88, 0.92); }
-  .site-header .bar { background: var(--shell); border-bottom: 0; box-shadow: 0 6px 18px rgba(0, 50, 52, 0.16); }
-  .siderail { top: 56px; bottom: 74px; right: 4px; width: 60px; max-height: none; padding: 6px 4px 8px; gap: 2px; justify-content: space-between; border-radius: 0 0 30px 30px; border-left: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 14px 30px -10px rgba(0, 50, 52, 0.4); }
+  :root { --rail-w: 68px; --shell: rgba(0, 163, 165, 0.92); }
+  .site-header .bar { background: var(--shell); border-bottom: 0; box-shadow: 0 6px 18px rgba(0, 120, 122, 0.16); }
+  .siderail { top: 56px; bottom: 74px; right: 4px; width: 60px; max-height: none; padding: 6px 4px 8px; gap: 2px; justify-content: space-between; border-radius: 0 0 30px 30px; border-left: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 14px 30px -12px rgba(0, 120, 122, 0.4); }
   .siderail a { flex: 1 1 0; min-height: 40px; max-height: 68px; gap: 3px; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.02em; border-radius: 16px; }
   .siderail a svg { width: 23px; height: 23px; stroke-width: 1.6; }
   .siderail_sep { margin: 2px 10px; background: var(--hair); }
@@ -554,3 +554,11 @@ h1, h2, .cp-h1, .cp-h2, .vp_h, .next-step_h { font-weight: 500; }
 @media (min-width: 1200px) and (max-width: 1259px) { .hdr-live { display: none; } }
 @media (max-width: 899px) { .hdr-live { padding: 2px 12px 2px 6px; } .hdr-live_time { font-size: 0.74rem; } .hdr-live_sub { font-size: 0.62rem; } }
 @media (max-width: 359px) { .hdr-live_sub { display: none; } }
+
+/* Brand colours restored (Sue, 9 Dec 2026: it had gone dark again). The header, phone rail and menu use PDH's own
+   teal #00a3a5 from the hospital's site, never a deeper shade; labels on it are bold white to stay readable. */
+.site-nav.open { background: var(--shell-deep); }
+.siderail a, .hdr-live_time, .site-nav a { text-shadow: 0 1px 1px rgba(0, 90, 92, 0.35); }
+.siderail a { font-weight: 700; }
+.hdr-live_sub { opacity: 1; }
+
