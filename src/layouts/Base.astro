@@ -49,6 +49,16 @@ const ld = [hospitalJsonLd(siteUrl), ...jsonLd];
     <script type="application/ld+json" set:html={JSON.stringify(ld)} />
   </head>
   <body>
+    <!-- Moving ripple backdrop (Sue's animation, softened). Decorative; removed for visitors who ask for less motion. -->
+    <video class="ripple-bg" autoplay muted loop playsinline preload="auto" poster="/photos/ripple.webp" aria-hidden="true" tabindex="-1" disablepictureinpicture>
+      <source src="/video/ripple.webm" type="video/webm" />
+      <source src="/video/ripple.mp4" type="video/mp4" />
+    </video>
+    <script is:inline>
+      (function () { var v = document.querySelector('.ripple-bg'); if (!v) return;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { v.remove(); return; }
+        v.playbackRate = 0.75; var p = v.play(); if (p && p.catch) p.catch(function () {}); })();
+    </script>
     <a class="skip-link" href="#main">Skip to content</a>
     <Header />
     <main id="main" tabindex="-1">

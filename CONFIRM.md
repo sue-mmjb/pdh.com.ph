@@ -134,3 +134,7 @@ Every item here shows a visible `[TO CONFIRM]` or `Sample` marker on the prototy
 
 - Footer: NPC DPO/DPS seal with its background removed (links to the Privacy Policy) and "How Was Our Service?" at the bottom right (opens PDH's existing feedback form).
 - Doctors page has a "Clinic day" filter, read from each doctor's published schedule.
+
+## Hero headline (9 Dec 2026)
+
+- The homepage headline "Kami ang bahala sa inyo." is Iozera's wording, requested by Sue. PDH's published slogan is "Alagang PDH"; PDH to approve the new line before launch.
