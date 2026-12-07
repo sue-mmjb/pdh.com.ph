@@ -28,14 +28,12 @@ const people = [
 ];
 const leadShort = site.hero.text.split('. ')[0] + '.';
 const entry = [
-  { title: 'I need help now', text: 'The Emergency Room is on the Ground Floor and open 24/7. Call first if you can.', cta: 'Call the ER', href: `tel:${er.tel}`, cls: 'btn-emergency', art: '/services/emergency-room.webp', artAlt: 'The Emergency Room entrance at PDH', note: `${er.display} · mobile ${er.mobile}`, confirm: true },
-  { title: 'I want to see a doctor', text: `${doctors.length} doctors in the directory with clinic schedules and room numbers. Outpatient clinics on the 3rd to 6th floors, by appointment.`, cta: 'Find a doctor', href: '/doctors/', cls: 'btn-primary', art: '/photos/svc-consultation.webp', artAlt: 'A PDH doctor listening to a patient’s heart', note: 'Search by name or specialty' },
-  { title: 'I need a hospital service', text: 'Find laboratory tests, imaging, dialysis, rehabilitation and other services, with hours, locations and contact details.', cta: 'Find a service', href: '/services/', cls: 'btn-primary', art: '/photos/svc-ob-ultrasound.webp', artAlt: 'A patient having an ultrasound scan at PDH', note: 'Search by service or need' },
+  { title: 'I need help now', text: 'Our Emergency Room team is ready 24/7 on the Ground Floor. Call ahead if you can.', cta: 'Call the ER', href: `tel:${er.tel}`, cls: 'btn-emergency', art: '/services/emergency-room.webp', artAlt: 'The Emergency Room entrance at PDH', note: `${er.display} · mobile ${er.mobile}`, confirm: true },
+  { title: 'I want to see a doctor', text: `Choose from ${doctors.length} PDH doctors, each with clinic days and a room number. Outpatient clinics are by appointment.`, cta: 'Find a doctor', href: '/doctors/', cls: 'btn-primary', art: '/photos/svc-consultation.webp', artAlt: 'A PDH doctor listening to a patient’s heart', note: '' },
+  { title: 'I need a hospital service', text: 'Find laboratory tests, imaging, dialysis, rehabilitation and other services, with hours, locations and contact details.', cta: 'Find a service', href: '/services/', cls: 'btn-primary', art: '/photos/svc-ob-ultrasound.webp', artAlt: 'A patient having an ultrasound scan at PDH', note: '' },
 ];
 // FAQ answers use only facts already published by PDH (see CONFIRM.md for sources).
 const faqs = [
-  { q: 'Is the Emergency Room open 24/7?', a: 'Yes. The ER is on the Ground Floor and open 24/7, with laboratory, radiology and pharmacy also open around the clock.' },
-  { q: 'How do I get HMO approval?', a: `Go to the HMO Hub on the Ground Floor (${serviceScheduleRows(hmo.hub.hours).map((r) => `${r.days} ${r.time}`).join('; ')}) with your HMO card, a valid ID and your doctor’s request, or request approval online before you come.` },
   { q: 'Which HMOs does PDH accept?', a: 'PDH is accredited by PhilHealth and the HMOs listed on the HMO & PhilHealth page. Each doctor’s profile also lists the HMOs they accept.' },
   { q: 'How do I get my laboratory results?', a: 'Online lab results are available at lis.pdh.com.ph. The laboratory itself is on the Ground Floor, open 24/7.' },
   { q: 'How do I pay for a package?', a: 'Packages can be paid in cash, GCash, credit card or debit card, and HMO is accepted. Some promos are cash basis only; each package says so.' },
@@ -82,7 +80,7 @@ const faqs = [
         <p class="cp-lead cp-reveal">{leadShort}</p>
         <a class="cp-faces cp-reveal" href="/doctors/" aria-label={`See all ${doctors.length} doctors`}>
           <span class="cp-faces_row">{faces.map((d) => <img src={d.photo} alt="" width="48" height="48" loading="eager" decoding="async" />)}</span>
-          <span class="cp-faces_txt"><span class="cp-faces_main"><strong>{doctors.length} doctors</strong> <Icon name="arrow" /></span><span class="cp-faces_sub">in the directory, with clinic days and room numbers</span></span>
+          <span class="cp-faces_txt"><span class="cp-faces_main"><strong>Meet our doctors</strong> <Icon name="arrow" /></span></span>
         </a>
         <div class="actions cp-reveal">
           <a class="btn btn-accent" href="/book/"><Icon name="calendar" /> {site.cta.primary}</a>
@@ -100,15 +98,15 @@ const faqs = [
   <!-- 3 · Entry points -->
   <section class="cp-sec">
     <div class="container">
-      <p class="eyebrow">Start here</p>
+      <p class="eyebrow">{site.home.entryEyebrow}</p>
       <h2 class="cp-h2">What do you need today?</h2>
-      <div class="grid grid-3 cp-entry">
+      <div class="grid grid-3 cp-entry cp-swipe">
         {entry.map((e) => (
           <article class="card cp-entry_card cp-reveal">
             <img class="cp-entry_art" src={e.art} alt={e.artAlt} width="430" height="240" loading="lazy" decoding="async" />
             <h3>{e.title}</h3>
             <p class="muted">{e.text}</p>
-            <p class="small muted" style="margin:0 0 14px">{e.note}{e.confirm && <> <ToConfirm note={er.note} /></>}</p>
+            {e.note && <p class="small muted" style="margin:0 0 14px">{e.note}{e.confirm && <> <ToConfirm note={er.note} /></>}</p>}
             <a class={`btn ${e.cls}`} href={e.href} style="margin-top:auto;align-self:start">{e.cta}</a>
           </article>
         ))}
@@ -126,7 +124,7 @@ const faqs = [
       <div class="cp-slogan_copy">
         <p class="eyebrow cp-reveal">Our promise</p>
         <h2 class="cp-h2 cp-slogan_h cp-reveal">Alagang PDH ako!</h2>
-        <p class="cp-sub cp-reveal">The words PDH lives by: care from your own hospital in Parañaque. Hear it from the people of PDH in the hospital’s own video.</p>
+        <p class="cp-sub cp-reveal">{site.home.promise}</p>
         <p class="cp-reveal"><a class="btn btn-outline" href="/about/">About PDH <Icon name="arrow" /></a></p>
       </div>
       <div class="cp-video cp-reveal" data-cp-video="1071704173">
@@ -147,7 +145,7 @@ const faqs = [
       {careGroups.map((g) => (
         <div class="cp-floor">
           <div class="cp-floor_head"><h3 class="cp-floor_label">{g.name}</h3><span class="cp-floor_blurb">{g.blurb}</span></div>
-          <div class="cp-svc">
+          <div class="cp-svc cp-swipe cp-swipe--narrow">
             {g.list.map((s) => (
               <a class="cp-svc_card cp-reveal" href={`/services/${s.slug}/`}>
                 <span class="cp-svc_band">
@@ -173,7 +171,7 @@ const faqs = [
       <div class="cp-two">
         <div>
           <p class="eyebrow">HMO &amp; PhilHealth</p>
-          <h2 class="cp-h2">Bring your HMO card to the Hub.</h2>
+          <h2 class="cp-h2">{site.home.hmoHeading}</h2>
           <p class="cp-sub" style="margin-bottom:8px">HMO Hub, Ground Floor. PhilHealth-accredited.</p>
           <ScheduleTable rows={serviceScheduleRows(hmo.hub.hours)} compact />
           <div class="actions">
@@ -192,9 +190,9 @@ const faqs = [
   <section class="cp-sec section-soft cp-band">
     <div class="container">
       <p class="eyebrow">Packages &amp; promos</p>
-      <h2 class="cp-h2">Bundled tests at one price.</h2>
+      <h2 class="cp-h2">{site.home.packagesHeading}</h2>
       <p class="cp-sub">Prices as of November 2026. <a href="/packages/">See all packages</a>.</p>
-      <div class="grid grid-4" style="margin-top:8px">
+      <div class="grid grid-4 cp-swipe" style="margin-top:8px">
         {featuredPackages.slice(0, 4).map((p) => (
           <a class="card card-link cp-pkg cp-reveal" href={`/packages/#${p.slug}`}>
             <span class="small muted">{p.category}</span>
@@ -213,7 +211,8 @@ const faqs = [
     <div class="container cp-two">
       <div>
         <p class="eyebrow">{site.why.heading}</p>
-        <h2 class="cp-h2">Because, we at PDH…</h2>
+        <h2 class="cp-h2">{site.home.whyHeading}</h2>
+        <p class="cp-sub">{site.why.intro}</p>
         <div class="cp-figs">
           {site.stats.map((s) => <div><span class="cp-figs_num">{s.value}</span><span class="small muted">{s.label}</span></div>)}
           <div><span class="cp-figs_num">27</span><span class="small muted">MPH hospitals</span></div>
@@ -221,7 +220,7 @@ const faqs = [
         <p class="small muted">{site.network.blurb}</p>
         <img src={site.network.mapImage} alt="Map of Metro Pacific Health hospitals across the Philippines" loading="lazy" decoding="async" width="847" height="298" style="width:100%;max-width:847px;height:auto;border-radius:12px;margin-top:8px;background:#fff" />
       </div>
-      <dl class="cp-pillars">
+      <dl class="cp-pillars cp-swipe">
         {site.pillars.map((p, i) => <div class="cp-reveal"><img src={p.image} alt="" loading="lazy" decoding="async" width="240" height="160" /><div><dt><span>0{i + 1}</span>{p.title}</dt><dd>{p.text}</dd></div></div>)}
       </dl>
     </div>
@@ -244,8 +243,8 @@ const faqs = [
     <div class="container cp-two">
       <div><p class="eyebrow">FAQs</p><h2 class="cp-h2">Before you come.</h2><p class="cp-sub">Still have a question? Talk to a person.</p><div class="actions"><a class="btn btn-primary" href={`tel:${info.tel}`}><Icon name="phone" /> Call Information</a><a class="btn btn-outline" href={site.social.messenger.url} target="_blank" rel="noopener"><Icon name="message" /> Message PDH</a></div></div>
       <div>
-        {faqs.map((f, i) => (
-          <details class="acc" open={i === 0}><summary>{f.q}</summary><div class="body">{f.a}</div></details>
+        {faqs.map((f) => (
+          <details class="acc"><summary>{f.q}</summary><div class="body">{f.a}</div></details>
         ))}
       </div>
     </div>
@@ -387,6 +386,32 @@ const faqs = [
   .cp-faces_txt strong { color: var(--heading); }
   .cp-faces:hover .cp-faces_txt { color: var(--pdh-teal-text); }
   /* Real PDH staff and patients, below the hero */
+  /* Phones: long stacks become one swipeable row, so the page is far shorter and nothing is removed.
+     The next card peeks in from the right to show the row moves. */
+  @media (max-width: 719px) {
+    .cp-swipe { display: flex !important; overflow-x: auto; gap: 12px; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; padding: 4px 2px 12px; scrollbar-width: none; }
+    .cp-swipe::-webkit-scrollbar { display: none; }
+    .cp-swipe > * { flex: 0 0 80%; scroll-snap-align: start; min-width: 0; }
+    .cp-swipe--narrow > * { flex-basis: 46%; }
+    .cp-pillars.cp-swipe > div { border-top: 0; padding: 12px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); align-items: start; grid-template-columns: 1fr; }
+    .cp-pillars.cp-swipe img { width: 100%; height: 130px; }
+    .cp-entry_card { min-height: 0 !important; }
+    .cp-entry_art { height: 150px !important; }
+    .cp-people { display: flex !important; overflow-x: auto; gap: 10px; scroll-snap-type: x mandatory; scrollbar-width: none; margin-top: 18px !important; }
+    .cp-people::-webkit-scrollbar { display: none; }
+    .cp-people img { flex: 0 0 46%; scroll-snap-align: start; }
+    .cp-people_cap { display: none; }
+    .cp-trust, .cp-hero_more .btn-ghost { display: none; }
+    /* the ER line is one tap away in the bottom bar and in the first card below */
+    .cp-hero_now { display: none !important; }
+    .cp-svc_band { height: 84px !important; }
+    .cp-lead { margin-bottom: 12px !important; }
+    .cp-sec { padding: 36px 0 !important; }
+    .cp-floor { margin-top: 18px !important; }
+    .cp-floor_blurb { display: none; }
+    .cp-news li:nth-child(n+4) { display: none; }
+    .cp-figs { margin: 12px 0 !important; }
+  }
   .cp-people { position: relative; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 24px; }
   @media (min-width: 720px) { .cp-people { grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 36px; } }
   .cp-people img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 18px; background: #e6f6f6; box-shadow: 0 10px 30px rgba(0,92,94,0.12); }

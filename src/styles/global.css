@@ -464,3 +464,6 @@ body { background: #fdfdfc; }
 body::before { content: ""; position: fixed; inset: -6%; z-index: -1; pointer-events: none; background: url('/photos/ripple.webp') center / cover no-repeat; opacity: 0.42; animation: ripple-drift 48s ease-in-out infinite alternate; }
 @keyframes ripple-drift { from { transform: translate3d(-2%, -1.5%, 0) scale(1); } to { transform: translate3d(2%, 1.5%, 0) scale(1.06); } }
 @media (prefers-reduced-motion: reduce) { body::before { animation: none; } }
+
+/* Homepage on phones: the closing band drops its quote (the patient story sits just above it) */
+@media (max-width: 719px) { .cp ~ .next-step .next-step_proof { display: none; } .cp ~ .next-step { padding-top: 32px; padding-bottom: 32px; } }

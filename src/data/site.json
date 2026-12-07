@@ -480,5 +480,13 @@
       "alt": "The Information desk in the PDH lobby",
       "pos": "center 55%"
     }
+  },
+  "home": {
+    "_note": "Homepage wording. 'whyHeading' and 'promise' quote PDH's own text (site.why.detail and site.about.mission); the rest are section labels written for the prototype with no new facts.",
+    "entryEyebrow": "We’re here for you",
+    "whyHeading": "Because you deserve nothing less.",
+    "promise": "To deliver “Alagang PDH”, our unique way of delivering high quality and compassionate care that is affordable, accessible, and patient-centered.",
+    "hmoHeading": "We’ll help with your HMO and PhilHealth.",
+    "packagesHeading": "Preventive care, bundled at one price."
   }
 }
