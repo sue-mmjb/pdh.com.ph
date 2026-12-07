@@ -55,7 +55,6 @@ const faqs = [
       <div class="cp-hero_copy">
         <p class="eyebrow cp-reveal">{site.home.heroEyebrow} · Parañaque City · Member of {site.network.name}</p>
         <h1 class="cp-h1 cp-reveal" lang="tl">{site.home.heroHeadline}.</h1>
-        <span class="cp-rule cp-hero_rule cp-reveal" aria-hidden="true"></span>
       </div>
       <div class="cp-hero_cardwrap cp-reveal">
         <div class="cp-hero_card">
@@ -284,17 +283,8 @@ const faqs = [
 <script>
   import { gsap } from 'gsap';
   import { ScrollTrigger } from 'gsap/ScrollTrigger';
-  import { heartbeatAll } from '../../scripts/heartbeat';
   const root = document.querySelector('[data-cp]');
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // The heart signature line sits under the headline and under every section heading (restored, Sue 9 Dec 2026)
-  if (root) {
-    root.querySelectorAll('.cp-h2').forEach((h) => {
-      const r = document.createElement('span'); r.className = 'cp-rule'; r.setAttribute('aria-hidden', 'true');
-      h.insertAdjacentElement('afterend', r);
-    });
-    heartbeatAll('.cp-rule', root);
-  }
   // Today at PDH: pick today's numbers using the clock in Manila, whatever the visitor's own time zone
   const liveEl = root?.querySelector<HTMLElement>('[data-live]');
   if (liveEl) {
@@ -495,8 +485,6 @@ const faqs = [
   .cp-pills { gap: 8px; max-width: 980px; margin-left: auto; margin-right: auto; }
   .cp-pills a { font-size: 0.86rem; }
   .cp-floor { margin-top: 18px; }
-  :global(.cp-rule) { display: block; height: 48px; width: 128px; max-width: 100%; margin: -16px 0 6px; }
-  .cp-hero_rule { margin: 4px 0 0; }
   /* Today at PDH: a light glass card, live from the published schedules */
   .cp-live { display: grid; gap: 10px; padding: 16px 18px; border-radius: 22px; background: rgba(255,255,255,0.86); border: 1px solid rgba(0,124,126,0.18); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 18px 44px rgba(0,92,94,0.16); }
   .cp-live_when { display: flex; align-items: center; gap: 9px; margin: 0; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--pdh-teal-text); }
