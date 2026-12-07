@@ -130,9 +130,7 @@ Every item here shows a visible `[TO CONFIRM]` or `Sample` marker on the prototy
 - Plan your visit tool: the payment answer for "Cash or card" lists Cash, GCash, Credit card and Debit card, which PDH's package banners state. PDH to confirm these apply hospital-wide. The PhilHealth answer only says PDH is accredited and to call Information.
 - Not built, pending PDH: WhatsApp or Viber contact (no number published), response-time promises, review ratings or patient counts (none published), and any measurement of clicks (needs analytics, which the project rules exclude).
 
-## Homepage redesign and footer (7 Dec 2026)
+## Footer (7 Dec 2026)
 
-- Hero headline is now "Care that feels like home", from PDH's own tagline. It replaces "PDH is a pillar of Trust" (PDH's hero slide). PDH to confirm the headline.
-- "Doctors hold clinic today" counts doctors whose published schedule names that weekday (Mon 115, Tue 101, Wed 109, Thu 100, Fri 103, Sat 109, Sun 1). On-call doctors and unlisted schedules are not counted. It reflects the directory, not who is actually in on a given day; PDH to confirm the wording.
-- "Open right now" uses each service's published hours. OB Ultrasound, Multi-Diagnostic, Nuclear Medicine and OPD clinics are left out because their hours do not state days or are by appointment. Holidays are not accounted for.
-- Footer: NPC DPO/DPS seal (links to the Privacy Policy) and "How Was Our Service?" (opens PDH's existing feedback form).
+- Footer: NPC DPO/DPS seal with its background removed (links to the Privacy Policy) and "How Was Our Service?" at the bottom right (opens PDH's existing feedback form).
+- Doctors page has a "Clinic day" filter, read from each doctor's published schedule.
