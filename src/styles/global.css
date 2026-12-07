@@ -508,3 +508,35 @@ body::before { content: ""; position: fixed; inset: -6%; z-index: -1; pointer-ev
   .siderail a[aria-current="page"] { box-shadow: none; background: rgba(255, 255, 255, 0.24); }
 }
 
+/* ---------- Premium finish (9 Dec 2026, Sue: must not look cheap) ----------
+   Deeper teal glass for the header, a fine warm hairline instead of the thick orange rule, small tracked
+   labels, lighter headline weight, softer layered shadows and hairline card borders. */
+:root { --shell-deep: linear-gradient(100deg, #0a5154 0%, #0c666a 55%, #108083 100%); --hair: rgba(240, 205, 160, 0.7); --shadow: 0 1px 1px rgba(0, 60, 62, 0.04), 0 22px 44px -22px rgba(0, 60, 62, 0.26); }
+.site-header .bar { background: var(--shell-deep); border-bottom: 1px solid var(--hair); box-shadow: 0 14px 34px -14px rgba(0, 50, 52, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12); }
+.eyebrow { text-transform: uppercase; letter-spacing: 0.16em; font-size: 0.72rem; font-weight: 600; color: var(--pdh-teal-text); }
+h1, h2, .cp-h1, .cp-h2, .vp_h, .next-step_h { font-weight: 500; }
+.card { border: 1px solid rgba(0, 92, 94, 0.1); border-radius: 20px; box-shadow: var(--shadow); }
+.btn { letter-spacing: 0.01em; }
+.btn-primary { background: linear-gradient(180deg, #0b7a7d 0%, #075c5f 100%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 8px 18px -8px rgba(0, 72, 74, 0.5); }
+.btn-primary:hover { background: linear-gradient(180deg, #096b6e 0%, #064e51 100%); }
+.btn-accent { background: linear-gradient(180deg, #ff8a2b 0%, #f26b00 100%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 8px 18px -8px rgba(200, 86, 0, 0.55); }
+.btn-outline { border-width: 1px; }
+
+/* Phone menu, stretched (Sue: not crowded, easy for elderly patients): the rail runs the full height of the
+   screen so each of its 11 buttons is tall, with larger icons and labels, and fine dividers between groups. */
+@media (max-width: 899px) {
+  :root { --rail-w: 68px; --shell: rgba(9, 84, 88, 0.92); }
+  .site-header .bar { background: var(--shell); border-bottom: 0; box-shadow: 0 6px 18px rgba(0, 50, 52, 0.16); }
+  .siderail { top: 56px; bottom: 74px; right: 4px; width: 60px; max-height: none; padding: 6px 4px 8px; gap: 2px; justify-content: space-between; border-radius: 0 0 30px 30px; border-left: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 14px 30px -10px rgba(0, 50, 52, 0.4); }
+  .siderail a { flex: 1 1 0; min-height: 40px; max-height: 68px; gap: 3px; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.02em; border-radius: 16px; }
+  .siderail a svg { width: 23px; height: 23px; stroke-width: 1.6; }
+  .siderail_sep { margin: 2px 10px; background: var(--hair); }
+  .siderail a[aria-current="page"] { background: rgba(255, 255, 255, 0.16); box-shadow: inset 0 0 0 1px var(--hair); }
+  .siderail a.book { background: linear-gradient(180deg, #ff8a2b 0%, #f26b00 100%); color: #10303f; margin: 2px 2px 0; }
+  .siderail a.emergency { background: linear-gradient(180deg, #c8322a 0%, #9c1f18 100%); margin: 2px 2px 0; }
+  .kriss-bubble { right: 8px !important; bottom: 10px !important; width: 54px !important; height: 54px !important; }
+  .kriss-face { width: 46px; height: 46px; }
+  .next-step { padding-left: 12px; padding-right: 8px; }
+}
+@media (max-width: 899px) and (max-height: 620px) { .siderail a { font-size: 0.6rem; gap: 1px; } .siderail a svg { width: 19px; height: 19px; } }
+
