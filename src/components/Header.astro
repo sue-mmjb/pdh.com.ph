@@ -12,6 +12,15 @@ const nav = [
   { href: '/about/', label: 'About' },
   { href: '/contact/', label: 'Contact' },
 ];
+const rail = [
+  { href: '/services/', short: 'Services', icon: 'stethoscope' },
+  { href: '/doctors/', short: 'Doctors', icon: 'search' },
+  { href: '/hmo-philhealth/', short: 'HMO', icon: 'card' },
+  { href: '/packages/', short: 'Packages', icon: 'clipboard' },
+  { href: '/rooms-facilities/', short: 'Rooms', icon: 'bed' },
+  { href: '/about/', short: 'About', icon: 'heart' },
+  { href: '/contact/', short: 'Contact', icon: 'pin' },
+];
 const isCurrent = (href: string) => path === href || (href !== '/' && path.startsWith(href));
 const er = site.phones.emergency;
 const info = site.phones.information;
@@ -45,11 +54,17 @@ const info = site.phones.information;
   </div>
 </header>
 
-<nav class="bottombar" aria-label="Quick actions">
-  <a class="emergency" href={`tel:${er.tel}`}><Icon name="emergency" /><span>Emergency</span></a>
-  <a class="call" href={`tel:${info.tel}`}><Icon name="phone" /><span>Call</span></a>
-  <a class="msg" href={site.social.messenger.url} target="_blank" rel="noopener"><Icon name="message" /><span>Messenger</span></a>
+<!-- Phones and small tablets: every page and every action in one always-visible rail on the right edge,
+     nothing hidden behind a Menu button (Sue, 9 Dec 2026). The mascot chat launcher sits at its foot. -->
+<nav class="siderail" aria-label="Menu and quick actions">
+  {rail.map((n) => (
+    <a href={n.href} aria-current={isCurrent(n.href) ? 'page' : undefined}><Icon name={n.icon} /><span>{n.short}</span></a>
+  ))}
+  <span class="siderail_sep" aria-hidden="true"></span>
+  <a class="call" href={`tel:${info.tel}`} aria-label={`Call Information: ${info.display}`}><Icon name="phone" /><span>Call</span></a>
+  <a class="msg" href={site.social.messenger.url} target="_blank" rel="noopener" aria-label="Message PDH on Facebook"><Icon name="message" /><span>Message</span></a>
   <a class="book" href="/book/"><Icon name="calendar" /><span>Book</span></a>
+  <a class="emergency" href={`tel:${er.tel}`} aria-label={`Emergency: call ${er.display}`}><Icon name="emergency" /><span>ER</span></a>
 </nav>
 
 <script is:inline>

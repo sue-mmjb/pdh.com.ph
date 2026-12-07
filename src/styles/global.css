@@ -467,3 +467,28 @@ body::before { content: ""; position: fixed; inset: -6%; z-index: -1; pointer-ev
 
 /* Homepage on phones: the closing band drops its quote (the patient story sits just above it) */
 @media (max-width: 719px) { .cp ~ .next-step .next-step_proof { display: none; } }
+
+/* ---------- Phone side rail (9 Dec 2026, Sue): the whole menu and every action on the right edge ----------
+   Replaces the Menu button and the bottom bar below 900px. The page keeps a clear column for it,
+   so the rail never sits on top of content. */
+.siderail { display: none; }
+@media (max-width: 899px) {
+  :root { --bottombar-h: 0px; --rail-w: 56px; }
+  .bottombar, .nav-toggle, .site-nav { display: none !important; }
+  body { padding-right: var(--rail-w); padding-bottom: 0; }
+  .siderail { position: fixed; z-index: 55; top: 50%; right: 4px; transform: translateY(-54%); width: 48px; max-height: calc(100vh - 150px); max-height: calc(100dvh - 150px); overflow-y: auto; scrollbar-width: none; display: flex; flex-direction: column; gap: 2px; padding: 5px 3px; border-radius: 26px; background: linear-gradient(180deg, #007a7d 0%, #00979a 55%, #17a9a5 100%); border-right: 3px solid var(--pdh-orange); box-shadow: 0 10px 30px rgba(0, 92, 94, 0.3); }
+  .siderail::-webkit-scrollbar { display: none; }
+  .siderail a { flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-height: 44px; min-height: clamp(34px, calc((100dvh - 176px) / 11.5), 44px); border-radius: 14px; color: #fff; text-decoration: none; font-size: 0.56rem; font-weight: 700; letter-spacing: 0.01em; line-height: 1.1; }
+  .siderail a svg { width: 19px; height: 19px; }
+  .siderail a[aria-current="page"] { background: rgba(255, 255, 255, 0.22); box-shadow: inset 0 -3px 0 var(--pdh-orange); }
+  .siderail a:active { background: rgba(255, 255, 255, 0.28); }
+  .siderail_sep { flex: none; height: 1px; margin: 3px 6px; background: rgba(255, 255, 255, 0.45); }
+  .siderail a.book { background: var(--pdh-orange); color: var(--pdh-navy); }
+  .siderail a.emergency { background: var(--emergency); color: #fff; }
+  /* the mascot sits under the rail, in the same column */
+  .kriss-bubble { right: 4px !important; bottom: 10px !important; }
+  .kb-open .siderail { display: none; }
+  /* the open chat keeps clear of the rail */
+  #cgptcb-chat-box-container { right: calc(var(--rail-w) + 4px) !important; left: 8px !important; width: auto !important; max-width: none !important; top: 72px !important; bottom: 12px !important; height: auto !important; }
+  .foot-corner { margin-right: 0 !important; }
+}
