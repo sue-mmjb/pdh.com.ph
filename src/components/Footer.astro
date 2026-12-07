@@ -50,11 +50,6 @@ const p = site.phones;
         </ul>
       </div>
     </div>
-    <div class="foot-trust">
-      <a class="foot-seal" href="/privacy-policy/" aria-label="Data privacy: PDH is registered with the National Privacy Commission">
-        <img src={site.privacy.npcSeal} alt="National Privacy Commission seal: DPO/DPS registered" width="505" height="939" loading="lazy" decoding="async" />
-      </a>
-    </div>
     <div class="legal">
       <span>© {new Date().getFullYear()} {site.name}. All rights reserved.</span>
       <span>Website prototype by Iozera.</span>
@@ -63,17 +58,24 @@ const p = site.phones;
   <!-- Closing mark: PDH's own PD+H lettering, cropped from the official logo file -->
   <div class="footer-mark">
     <img src="/brand/pdh-mark.png" alt="" width="1890" height="840" loading="lazy" decoding="async" class="footer-mark_img" />
-    <a class="btn btn-accent foot-feedback" href={site.links.feedback} target="_blank" rel="noopener">How Was Our Service?</a>
+    <div class="foot-corner">
+      <a class="btn btn-accent foot-feedback" href={site.links.feedback} target="_blank" rel="noopener">How Was Our Service?</a>
+      <a class="foot-seal" href="/privacy-policy/" aria-label="Data privacy: PDH is registered with the National Privacy Commission">
+        <img src={site.privacy.npcSeal} alt="National Privacy Commission seal: DPO/DPS registered" width="505" height="939" loading="lazy" decoding="async" />
+      </a>
+    </div>
   </div>
 </footer>
 <style>
-  .foot-trust { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 28px; margin-top: 36px; padding-top: 28px; border-top: 1px solid rgba(255,255,255,0.18); }
+  .foot-corner { display: flex; align-items: flex-end; gap: 18px; margin-left: auto; }
+  /* phones: the round launcher sits in the bottom-right corner, so the group stops short of it */
+  @media (max-width: 899px) { .foot-corner { margin-right: 54px; gap: 12px; } .foot-corner .foot-seal img { width: 72px; } .foot-feedback { white-space: nowrap; } }
   .foot-seal { display: block; flex: none; }
   .foot-seal img { display: block; width: 92px; height: auto; }
   .foot-feedback { box-shadow: 0 10px 24px rgba(0,0,0,0.22); }
-  .site-footer .foot-trust + .legal { margin-top: 24px; }
   /* PD+H lettering on the left, the feedback button at the bottom right (clear of the Need help launcher) */
   .footer-mark { max-width: var(--max); margin: 32px auto 0; padding: 0 var(--gutter); display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px; }
+  /* the launcher floats at the bottom right from 900px up; keep the corner group clear of it */
   @media (min-width: 900px) { .footer-mark { padding-right: calc(var(--gutter) + 170px); } }
   .footer-mark_img { display: block; width: min(100%, 360px); height: auto; }
 </style>

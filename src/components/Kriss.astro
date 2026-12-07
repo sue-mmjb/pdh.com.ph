@@ -9,18 +9,16 @@ import Icon from './Icon.astro';
 import ToConfirm from './ToConfirm.astro';
 const er = site.phones.emergency;
 ---
-<button class="kriss-bubble" type="button" aria-expanded="false" aria-controls="kriss-panel" aria-label="Need help? Chat with KRISS, PDH's AI assistant" data-kriss-toggle>
+<button class="kriss-bubble" type="button" aria-expanded="false" aria-controls="kriss-panel" aria-label="Need help? Chat with the PDH assistant" data-kriss-toggle>
   <img class="kriss-face" src="/brand/pdh-mascot-face.webp" alt="" width="192" height="192" decoding="async" />
   <span class="kriss-lbl">Need help?</span>
 </button>
 
 <section class="kriss-panel kriss-chat" id="kriss-panel" hidden aria-labelledby="kriss-title" data-kriss-panel data-kriss-src={site.links.krissEmbed}>
   <div class="kriss-chat_head">
-    <span class="kriss-chat_mark" aria-hidden="true"><Icon name="emergency" /></span>
-    <div>
-      <h2 id="kriss-title">KRISS</h2>
-      <p>PDH’s AI assistant</p>
-    </div>
+    <img class="kriss-chat_face" src="/brand/pdh-mascot-face.webp" alt="" width="192" height="192" decoding="async" />
+    <img class="kriss-chat_logo" src="/brand/pdh-logo-horizontal.png" alt={site.name} width="1925" height="424" decoding="async" />
+    <h2 id="kriss-title" class="visually-hidden">{site.name} assistant</h2>
     <button class="kriss-close" type="button" aria-label="Close the assistant" data-kriss-close>×</button>
   </div>
   <div class="kriss-chat_body" data-kriss-body>
@@ -48,7 +46,7 @@ const er = site.phones.emergency;
         loaded = true;
         var f = document.createElement('iframe');
         f.src = panel.getAttribute('data-kriss-src');
-        f.title = 'KRISS, PDH AI assistant';
+        f.title = 'PDH assistant';
         f.className = 'kriss-chat_frame';
         f.setAttribute('allow', 'microphone; clipboard-write');
         var body = panel.querySelector('[data-kriss-body]');
