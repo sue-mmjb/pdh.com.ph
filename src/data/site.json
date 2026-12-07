@@ -436,7 +436,11 @@
     "proof": {
       "quote": "So far, PDH has been very convenient for me, and the healthcare staff are all kind and accommodating. I’m also truly thankful for my doctor’s excellent care and service.",
       "by": "PDH patient"
-    }
+    },
+    "headingBefore": "Ready for your",
+    "headingAccent": "visit?",
+    "sub": "Book with us, chat with our assistant, or find your doctor. We’ll take care of the rest.",
+    "chat": "Chat with us"
   },
   "carePhotos": {
     "_note": "PDH's own photos of staff with patients, used as the page-top photo so every page opens on people, not rooms (Sue, 7 Dec 2026). 'pos' is the crop focus. Each photo is used at the top of one page only (9 Dec 2026): motherBaby About, scan Services, checkup Doctors, lab Packages, bedside Rooms, explaining HMO, team Book, infoDesk Contact. Service pages open on their own department photo; doctor profiles and the Privacy page have no top photo.",

@@ -1,50 +1,108 @@
 ---
-// Closing band on every page: one primary action, a quieter second one, a short line of true
-// reassurance under the button and a real patient quote beside it. Everything comes from the data files.
+// Closing card on every page: "Ready for your visit?". Layout direction from the "Not sure where to start?"
+// card on Iozera's PDH concept site, at Sue's request (9 Dec 2026), rebuilt in this site's palette:
+// brand swooshes in two corners, a soft glow, one handwritten word, three clear ways forward, the mascot
+// for the chat, and a patient's words underneath. Everything comes from the data files.
 import { site } from '../lib/data';
 import Icon from './Icon.astro';
 interface Props { variant?: 'book' | 'call'; }
 // 'call' is for the booking page itself, where "Book an appointment" would point at the same page.
 const { variant = 'book' } = Astro.props;
 const info = site.phones.information;
-const proof = site.cta.proof;
+const c = site.cta;
 ---
-<section class="section section-strong next-step" aria-labelledby="next-step-h">
-  <div class="container next-step_grid">
-    <div>
-      <h2 id="next-step-h" class="next-step_h">{site.cta.heading}</h2>
-      <p class="next-step_p">{site.address.full}</p>
-      <div class="actions next-step_actions">
+<section class="next-step" aria-labelledby="next-step-h" data-next-step>
+  <div class="next-step_card">
+    <svg class="next-step_swoosh next-step_swoosh--tl" viewBox="0 0 600 160" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 0H600C420 70 210 118 0 132Z" fill="#ff7402" />
+      <path d="M0 0H560C390 52 190 92 0 104Z" fill="#00a3a5" />
+    </svg>
+    <svg class="next-step_swoosh next-step_swoosh--br" viewBox="0 0 600 160" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M600 160H0C180 90 390 42 600 28Z" fill="#ff7402" />
+      <path d="M600 160H40C210 108 410 68 600 56Z" fill="#00a3a5" />
+    </svg>
+    <div class="next-step_glow" aria-hidden="true"></div>
+
+    <div class="next-step_in">
+      <h2 id="next-step-h" class="next-step_h">{c.headingBefore} <em class="next-step_em">{c.headingAccent}</em></h2>
+      <p class="next-step_p">{c.sub}</p>
+      <div class="next-step_actions">
         {variant === 'book'
-          ? <a class="btn btn-accent btn-lg" href="/book/"><Icon name="calendar" /> {site.cta.primary}</a>
+          ? <a class="btn btn-accent btn-lg" href="/book/"><Icon name="calendar" /> {c.primary}</a>
           : <a class="btn btn-accent btn-lg" href={`tel:${info.tel}`}><Icon name="phone" /> Call Information</a>}
-        {variant === 'book'
-          ? <a class="btn btn-outline btn-lg" href={`tel:${info.tel}`}><Icon name="phone" /> Call Information</a>
-          : <a class="btn btn-outline btn-lg" href="/doctors/"><Icon name="search" /> Find a doctor</a>}
+        <button class="btn btn-primary btn-lg next-step_chat" type="button" data-kriss-open>
+          <img src="/brand/pdh-mascot-face.webp" alt="" width="64" height="64" loading="lazy" decoding="async" /> {c.chat}
+        </button>
+        <a class="btn btn-outline btn-lg" href="/doctors/"><Icon name="search" /> Find a doctor</a>
       </div>
-      <p class="next-step_trust">{site.cta.trust}</p>
-      <p class="next-step_more"><a href="/contact/#directions">Get directions and parking <Icon name="arrow" /></a></p>
+      <ul class="next-step_links">
+        {variant === 'book' && <li><a href={`tel:${info.tel}`}><Icon name="phone" /> Call Information</a></li>}
+        <li><a href="/#vp-h"><Icon name="clipboard" /> Plan your visit</a></li>
+        <li><a href="/contact/#directions"><Icon name="pin" /> Directions and parking</a></li>
+      </ul>
+      <p class="next-step_trust">{c.trust}</p>
+      <figure class="next-step_proof">
+        <blockquote>“{c.proof.quote}”</blockquote>
+        <figcaption>{c.proof.by}</figcaption>
+      </figure>
     </div>
-    <figure class="next-step_proof">
-      <blockquote>“{proof.quote}”</blockquote>
-      <figcaption>{proof.by}</figcaption>
-    </figure>
   </div>
 </section>
 
+<script is:inline>
+  (function () {
+    var el = document.querySelector('[data-next-step]'); if (!el) return;
+    // The chat button presses the mascot launcher, so there is one chat and one way it opens
+    var chat = el.querySelector('[data-kriss-open]');
+    if (chat) chat.addEventListener('click', function () { var k = document.querySelector('[data-kriss-toggle]'); if (k) k.click(); });
+    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { el.classList.add('is-in'); return; }
+    el.classList.add('will-in');
+    new IntersectionObserver(function (e, io) { if (e[0].isIntersecting) { el.classList.add('is-in'); io.disconnect(); } }, { threshold: 0.25 }).observe(el);
+  })();
+</script>
+
 <style>
-  .next-step { border-radius: var(--radius); margin: 0 var(--gutter) 24px; }
-  .next-step_grid { display: grid; gap: 28px; align-items: center; }
-  @media (min-width: 900px) { .next-step_grid { grid-template-columns: 1.2fr 1fr; gap: 56px; } }
-  .next-step_h { font-size: clamp(1.7rem, 1.2rem + 2vw, 2.6rem); line-height: 1.08; letter-spacing: -0.03em; margin: 0 0 8px; color: inherit; }
-  .next-step_p { margin: 0; opacity: 0.9; }
-  .next-step_actions { margin-top: 20px; }
-  .next-step .btn-outline { color: inherit; }
-  .next-step_trust { margin: 14px 0 0; font-size: 0.92rem; opacity: 0.92; }
-  .next-step_more { margin: 10px 0 0; }
-  .next-step_more a { color: inherit; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
-  .next-step_more :global(svg) { width: 18px; height: 18px; }
-  .next-step_proof { margin: 0; padding: 22px 24px; border-radius: var(--radius); background: rgba(255,255,255,0.7); border: 1px solid var(--line); }
-  .next-step_proof blockquote { margin: 0; font-size: 1.1rem; line-height: 1.45; }
-  .next-step_proof figcaption { margin-top: 12px; font-size: 0.88rem; opacity: 0.85; }
+  .next-step { padding: 28px var(--gutter) 8px; }
+  .next-step_card { position: relative; overflow: hidden; max-width: calc(var(--max) - 2 * var(--gutter)); margin: 0 auto; border-radius: 32px; background: linear-gradient(135deg, #e3f7f6 0%, #fbfdfc 50%, #ffefdf 100%); border: 1px solid var(--line); box-shadow: 0 24px 60px rgba(0, 92, 94, 0.14); text-align: center; }
+  .next-step_swoosh { position: absolute; width: 62%; height: 96px; pointer-events: none; }
+  .next-step_swoosh--tl { top: 0; left: 0; }
+  .next-step_swoosh--br { bottom: 0; right: 0; }
+  .next-step_glow { position: absolute; left: 50%; top: 46%; width: min(760px, 120%); aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; pointer-events: none; background: radial-gradient(closest-side, rgba(255, 196, 140, 0.5) 0%, rgba(160, 226, 224, 0.42) 46%, rgba(160, 226, 224, 0) 72%); }
+  .next-step_in { position: relative; padding: 112px 22px 104px; max-width: 760px; margin: 0 auto; }
+  .next-step_h { margin: 0; font-size: clamp(2rem, 1.3rem + 3vw, 3.4rem); line-height: 1.05; letter-spacing: -0.035em; font-weight: 600; color: var(--pdh-navy); text-wrap: balance; }
+  .next-step_em { font-family: 'Caveat', cursive; font-style: normal; font-weight: 600; font-size: 1.3em; letter-spacing: 0; color: var(--pdh-orange-text); padding: 0 0.06em; background: linear-gradient(transparent 80%, rgba(0, 163, 165, 0.55) 80%, rgba(0, 163, 165, 0.55) 88%, transparent 88%); }
+  .next-step_p { margin: 14px auto 0; max-width: 46ch; font-size: clamp(1.02rem, 0.95rem + 0.4vw, 1.2rem); color: var(--ink); }
+  .next-step_actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 12px; margin-top: 24px; }
+  .next-step_actions .btn { border-radius: 16px; }
+  .next-step_actions .btn-accent { color: var(--pdh-navy); box-shadow: 0 10px 24px rgba(255, 116, 2, 0.28); }
+  .next-step_chat { gap: 10px; padding-left: 8px; }
+  .next-step_chat img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; object-position: 40% 20%; background: #fff; border: 2px solid #fff; }
+  .next-step_links { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 22px; }
+  .next-step_links a { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; color: var(--pdh-teal-deep); font-weight: 600; font-size: 0.95rem; text-decoration: none; }
+  .next-step_links a:hover { text-decoration: underline; }
+  .next-step_links :global(svg) { width: 18px; height: 18px; }
+  .next-step_trust { margin: 10px 0 0; font-size: 0.9rem; color: var(--ink-soft); }
+  .next-step_proof { margin: 22px auto 0; max-width: 54ch; padding-top: 18px; border-top: 1px solid var(--line); }
+  .next-step_proof blockquote { margin: 0; font-size: 1.02rem; line-height: 1.5; font-style: italic; color: var(--ink); }
+  .next-step_proof figcaption { margin-top: 6px; font-size: 0.85rem; color: var(--ink-soft); }
+  @media (max-width: 639px) {
+    .next-step_card { border-radius: 24px; }
+    .next-step_swoosh { width: 86%; height: 62px; }
+    .next-step_in { padding: 78px 16px 74px; }
+    .next-step_actions .btn { flex: 1 1 100%; justify-content: center; }
+    .next-step_actions .btn-outline { flex-basis: 100%; }
+  }
+  /* Entrance: the swooshes sweep in from their corners and the words rise, once, when the card is seen */
+  .will-in .next-step_swoosh--tl { transform: translate(-40%, -60%); }
+  .will-in .next-step_swoosh--br { transform: translate(40%, 60%); }
+  .will-in .next-step_in > * { opacity: 0; transform: translateY(18px); }
+  .will-in .next-step_glow { opacity: 0; }
+  .will-in .next-step_swoosh, .will-in .next-step_in > *, .will-in .next-step_glow { transition: transform 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 0.8s ease-out; }
+  .will-in.is-in .next-step_swoosh { transform: none; }
+  .will-in.is-in .next-step_glow { opacity: 1; }
+  .will-in.is-in .next-step_in > * { opacity: 1; transform: none; }
+  .will-in.is-in .next-step_in > *:nth-child(2) { transition-delay: 0.12s; }
+  .will-in.is-in .next-step_in > *:nth-child(3) { transition-delay: 0.24s; }
+  .will-in.is-in .next-step_in > *:nth-child(4) { transition-delay: 0.34s; }
+  .will-in.is-in .next-step_in > *:nth-child(n+5) { transition-delay: 0.44s; }
 </style>

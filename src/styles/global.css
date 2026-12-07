@@ -466,4 +466,4 @@ body::before { content: ""; position: fixed; inset: -6%; z-index: -1; pointer-ev
 @media (prefers-reduced-motion: reduce) { body::before { animation: none; } }
 
 /* Homepage on phones: the closing band drops its quote (the patient story sits just above it) */
-@media (max-width: 719px) { .cp ~ .next-step .next-step_proof { display: none; } .cp ~ .next-step { padding-top: 32px; padding-bottom: 32px; } }
+@media (max-width: 719px) { .cp ~ .next-step .next-step_proof { display: none; } }
