@@ -722,27 +722,32 @@
     {
       "id": "emergency",
       "name": "Emergency and critical care",
-      "blurb": "Urgent help and round-the-clock care."
+      "blurb": "Urgent help and round-the-clock care.",
+      "carePhoto": "explaining"
     },
     {
       "id": "tests",
       "name": "Tests and imaging",
-      "blurb": "Blood tests, X-ray, CT, ultrasound and heart tests."
+      "blurb": "Blood tests, X-ray, CT, ultrasound and heart tests.",
+      "carePhoto": "scan"
     },
     {
       "id": "treatment",
       "name": "Treatment and therapy",
-      "blurb": "Dialysis, rehabilitation, respiratory care and medicines."
+      "blurb": "Dialysis, rehabilitation, respiratory care and medicines.",
+      "carePhoto": "bedside"
     },
     {
       "id": "clinics",
       "name": "Clinics and consultations",
-      "blurb": "See a doctor, eye care and dental care."
+      "blurb": "See a doctor, eye care and dental care.",
+      "carePhoto": "checkup"
     },
     {
       "id": "support",
       "name": "Admission and patient support",
-      "blurb": "Admitting, records and help during your stay."
+      "blurb": "Admitting, records and help during your stay.",
+      "carePhoto": "team"
     }
   ],
   "planner": {

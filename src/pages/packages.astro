@@ -6,7 +6,7 @@ import { packages, packagesData, site } from '../lib/data';
 const c = packagesData.contacts;
 ---
 <Base title="Health packages and promos" description={`Executive check-ups, prenatal, thyroid, heart, hypertension, lipid and kidney packages, diagnostic prices and hemodialysis rates at ${site.name}.`}>
-  <PageHero photo="/services/multi-diagnostic-center.webp" photoAlt="Echo room at the PDH Multi-Diagnostic Center" photoPos="center 45%" eyebrow="Our packages" title="Health packages and promos" lead="Bundled tests at one price. Packages, inclusions and prices as of November 2026.">
+  <PageHero photo={site.carePhotos.lab.src} photoAlt={site.carePhotos.lab.alt} photoPos={site.carePhotos.lab.pos} eyebrow="Our packages" title="Health packages and promos" lead="Bundled tests at one price. Packages, inclusions and prices as of November 2026.">
     <p class="note-box" style="margin-top:16px">{packagesData.priceNote} Pay with {packagesData.payment.slice(0, 4).join(', ')}; HMO accepted.</p>
   </PageHero>
 

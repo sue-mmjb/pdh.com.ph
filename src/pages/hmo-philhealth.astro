@@ -6,11 +6,11 @@ import Sample from '../components/Sample.astro';
 import Icon from '../components/Icon.astro';
 import HmoMarquee from '../components/HmoMarquee.astro';
 import ScheduleTable from '../components/ScheduleTable.astro';
-import { serviceScheduleRows } from '../lib/data';
+import { serviceScheduleRows, site } from '../lib/data';
 import { hmo, site } from '../lib/data';
 ---
 <Base title="HMO & PhilHealth" description={`Accepted HMOs, HMO Hub location and hours, online approval, and PhilHealth at ${site.name}.`}>
-  <PageHero photo="/services/facility-hmo-hub.webp" photoAlt="The HMO Hub windows at PDH" photoPos="center 45%" eyebrow="HMO & PhilHealth" title="HMO and PhilHealth help" lead="PDH is accredited by PhilHealth and the HMOs below. The HMO Hub on the Ground Floor handles approvals, or request approval online before you come." />
+  <PageHero photo={site.carePhotos.explaining.src} photoAlt={site.carePhotos.explaining.alt} photoPos={site.carePhotos.explaining.pos} eyebrow="HMO & PhilHealth" title="HMO and PhilHealth help" lead="PDH is accredited by PhilHealth and the HMOs below. The HMO Hub on the Ground Floor handles approvals, or request approval online before you come." />
 
   <section class="section">
     <div class="container grid grid-2">

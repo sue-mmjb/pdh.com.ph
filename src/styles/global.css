@@ -396,6 +396,7 @@ details.acc .body { padding: 0 16px 16px; color: var(--ink-soft); }
 /* Parallax backdrops (src/scripts/cards.ts): the photo lags the scroll; the slight enlargement hides its edges */
 .plx-on [data-parallax] { transform: translate3d(0, var(--plx, 0px), 0); will-change: transform; }
 @media (min-width: 900px) { .plx-on .cp-hero_bg[data-parallax], .plx-on .page-hero_bg[data-parallax] { transform: translate3d(0, var(--plx, 0px), 0) scale(1.12); } }
+.page-hero_photo { overflow: hidden; }
 /* phones: page-top photos are banners in the flow, not backdrops, so they stay put */
 @media (max-width: 899px) { .plx-on .cp-hero_bg[data-parallax], .plx-on .page-hero_bg[data-parallax] { transform: none; } }
 

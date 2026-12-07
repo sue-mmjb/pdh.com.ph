@@ -31,10 +31,11 @@ const srcset = photo && small !== photo && existsSync(`public${small}`) ? `${sma
   .page-hero_fade { position: absolute; left: 0; right: 0; top: 150px; height: 61px; pointer-events: none; background: linear-gradient(180deg, rgba(251,251,250,0) 0%, #fbfbfa 100%); }
   .page-hero_in { position: relative; margin-top: 12px; }
   @media (min-width: 900px) {
-    .page-hero_photo { min-height: 360px; display: flex; align-items: center; padding: 48px 0; }
-    .page-hero_bg { position: absolute; inset: 0; height: 100%; }
+    /* Desktop: the people photo is a clear panel on the right half, so faces read at once; only its left edge
+       melts into the page, and the words sit on plain background beside it */
+    .page-hero_photo { min-height: 440px; display: flex; align-items: center; padding: 56px 0; }
+    .page-hero_bg { position: absolute; top: 0; right: 0; left: auto; width: 50%; height: 100%; }
     .page-hero_in { margin-top: 0; }
-    .page-hero_photo h1, .page-hero_photo .lead, .page-hero_photo .eyebrow, .page-hero_photo .breadcrumb { text-shadow: 0 0 2px #fbfbfa, 0 0 14px rgba(251,251,250,0.9), 0 0 28px rgba(251,251,250,0.8); }
-    .page-hero_fade { inset: 0; height: auto; background: linear-gradient(90deg, #fbfbfa 0%, #fbfbfa 42%, rgba(251,251,250,0.94) 56%, rgba(251,251,250,0.5) 74%, rgba(251,251,250,0.08) 100%), linear-gradient(180deg, rgba(251,251,250,0) 70%, #fbfbfa 100%); }
-    .page-hero_photo .page-hero_in > * { max-width: min(60ch, 58%); } }
+    .page-hero_fade { inset: 0; height: auto; background: linear-gradient(90deg, #fbfbfa 0%, #fbfbfa 50%, rgba(251,251,250,0.55) 56%, rgba(251,251,250,0) 64%), linear-gradient(180deg, rgba(251,251,250,0) 86%, #fbfbfa 100%); }
+    .page-hero_photo .page-hero_in > * { max-width: min(58ch, 48%); } }
 </style>

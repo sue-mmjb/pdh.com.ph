@@ -9,7 +9,7 @@ const a = site.about;
 const partners = [...a.barangayPartners].sort((x, y) => Number(!!y.photo) - Number(!!x.photo));
 ---
 <Base title="About PDH" description={`${a.intro} Founded ${site.founded}; member of ${site.network.name} since ${site.network.memberSince}.`}>
-  <PageHero photo="/photos/pdh-lobby.webp" photoAlt="The PDH lobby" photoPos="center 50%" eyebrow="About us" title={site.name} lead={a.intro} />
+  <PageHero photo={site.carePhotos.motherBaby.src} photoAlt={site.carePhotos.motherBaby.alt} photoPos={site.carePhotos.motherBaby.pos} eyebrow="About us" title={site.name} lead={a.intro} />
 
   <section class="section">
     <div class="container about-grid">

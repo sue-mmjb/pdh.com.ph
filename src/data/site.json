@@ -437,5 +437,43 @@
       "quote": "So far, PDH has been very convenient for me, and the healthcare staff are all kind and accommodating. I’m also truly thankful for my doctor’s excellent care and service.",
       "by": "PDH patient"
     }
+  },
+  "carePhotos": {
+    "_note": "PDH's own photos of staff with patients, used as the page-top photo so every page opens on people, not rooms (Sue, 7 Dec 2026). 'pos' is the crop focus.",
+    "motherBaby": {
+      "src": "/photos/pillar-compassion.webp",
+      "alt": "A PDH doctor smiling with a mother and her newborn",
+      "pos": "center 22%"
+    },
+    "explaining": {
+      "src": "/photos/pillar-patient-safety.webp",
+      "alt": "A PDH doctor going through results with a patient",
+      "pos": "center 22%"
+    },
+    "bedside": {
+      "src": "/photos/pillar-accessible.webp",
+      "alt": "A PDH nurse attending to a patient at her bedside",
+      "pos": "center 40%"
+    },
+    "checkup": {
+      "src": "/photos/svc-consultation.webp",
+      "alt": "A PDH doctor listening to a patient's heart",
+      "pos": "center 18%"
+    },
+    "scan": {
+      "src": "/photos/svc-ob-ultrasound.webp",
+      "alt": "A PDH sonographer with a patient during an ultrasound",
+      "pos": "center 30%"
+    },
+    "lab": {
+      "src": "/photos/pillar-innovation.webp",
+      "alt": "A PDH medical technologist at work in the laboratory",
+      "pos": "center 25%"
+    },
+    "team": {
+      "src": "/photos/news-community-group.webp",
+      "alt": "PDH staff and community members with hands on their hearts",
+      "pos": "center 35%"
+    }
   }
 }
