@@ -9,7 +9,7 @@ const a = site.about;
 const partners = [...a.barangayPartners].sort((x, y) => Number(!!y.photo) - Number(!!x.photo));
 ---
 <Base title="About PDH" description={`${a.intro} Founded ${site.founded}; member of ${site.network.name} since ${site.network.memberSince}.`}>
-  <PageHero photo={site.carePhotos.motherBaby.src} photoAlt={site.carePhotos.motherBaby.alt} photoPos={site.carePhotos.motherBaby.pos} eyebrow="About us" title={site.name} lead={a.intro} />
+  <PageHero photo={site.carePhotos.lobby.src} photoAlt={site.carePhotos.lobby.alt} photoPos={site.carePhotos.lobby.pos} eyebrow="About us" title={site.name} lead={a.intro} />
 
   <section class="section">
     <div class="container about-grid">
@@ -22,7 +22,7 @@ const partners = [...a.barangayPartners].sort((x, y) => Number(!!y.photo) - Numb
           {site.stats.map((s) => <div><span class="num" style="color:var(--primary)">{s.value}</span><span class="lbl muted">{s.label}</span></div>)}
         </div>
       </div>
-      <img src={site.photos.lobby.src} alt={site.photos.lobby.alt} width={site.photos.lobby.w} height={site.photos.lobby.h} loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:var(--radius)" />
+      <img src={site.photos.facade.src} alt={site.photos.facade.alt} width={site.photos.facade.w} height={site.photos.facade.h} loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:var(--radius)" />
     </div>
   </section>
 

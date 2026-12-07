@@ -4,7 +4,7 @@
 // black primary buttons and a single orange accent. Order follows the brief, task-first.
 // No frame-sequence hero, no scroll hijacking, no trackers: a photo slot with light parallax and
 // gentle reveals, skipped under reduced motion.
-import { site, hmo, news, services, specialtyGroups, doctors, featuredPackages, formatDate, groupByCategory, shortHours, serviceScheduleRows, displayName } from '../../lib/data';
+import { site, hmo, news, services, specialtyGroups, doctors, featuredPackages, formatDate, groupByCategory, shortHours, serviceScheduleRows, displayName, doctorsPerDay, serviceWeek, WEEK } from '../../lib/data';
 import ScheduleTable from '../ScheduleTable.astro';
 import ToConfirm from '../ToConfirm.astro';
 import Sample from '../Sample.astro';
@@ -27,6 +27,11 @@ const people = [
   { src: '/photos/people-rehab-laser.webp', alt: 'Laser therapy at PDH rehabilitation' },
 ];
 const leadShort = site.hero.text.split('. ')[0] + '.';
+// "Today at PDH": doctors holding clinic per weekday and each service's hours, worked out at build time from
+// the published schedules; the browser only picks today's row by the clock in Manila.
+const liveServices = services.map((s) => ({ name: s.short || s.name, slug: s.slug, week: serviceWeek(s.hours) })).filter((s) => s.week);
+const live = { days: doctorsPerDay, week: WEEK, services: liveServices };
+const alwaysOpen = liveServices.filter((s) => s.week === 'always');
 const entry = [
   { title: 'I need help now', text: 'Our Emergency Room team is ready 24/7 on the Ground Floor. Call ahead if you can.', cta: 'Call the ER', href: `tel:${er.tel}`, cls: 'btn-emergency', art: '/services/emergency-room.webp', artAlt: 'The Emergency Room entrance at PDH', note: `${er.display} · mobile ${er.mobile}`, confirm: true },
   { title: 'I want to see a doctor', text: `Choose from ${doctors.length} PDH doctors, each with clinic days and a room number. Outpatient clinics are by appointment.`, cta: 'Find a doctor', href: '/doctors/', cls: 'btn-primary', art: '/photos/svc-consultation.webp', artAlt: 'A PDH doctor listening to a patient’s heart', note: '' },
@@ -43,7 +48,7 @@ const faqs = [
 <div class="cp" data-cp>
   <!-- 1 · Hero: headline, two equal searches (doctor and service), real PDH people -->
   <section class="cp-hero">
-    <img class="cp-hero_bg" data-parallax="0.14" src="/photos/hero-lobby.webp" alt="The PDH lobby and Information desk" width="1000" height="1100" fetchpriority="high" decoding="async" />
+    <img class="cp-hero_bg" data-parallax="0.1" src={site.carePhotos.motherBaby.src} alt={site.carePhotos.motherBaby.alt} width="1200" height="675" fetchpriority="high" decoding="async" />
     <div class="cp-hero_fade" aria-hidden="true"></div>
     <div class="cp-hero_glow" aria-hidden="true"></div>
     <div class="container cp-hero_grid">
@@ -73,6 +78,20 @@ const faqs = [
           <div class="cp-hero_now">
             <p class="cp-hero_now_p"><span class="cp-hero_now_txt"><span class="cp-chip_dot"></span>Emergency Room, Ground Floor, open 24/7</span><a class="cp-hero_now_tel" href={`tel:${er.tel}`}>{er.display}</a> <ToConfirm note={er.note} /></p>
             <a class="btn btn-emergency btn-sm" href={`tel:${er.tel}`}><Icon name="emergency" /> Call the ER</a>
+          </div>
+        </div>
+      </div>
+      <div class="cp-hero_live cp-reveal">
+        <div class="cp-live" data-live={JSON.stringify(live)}>
+          <p class="cp-live_when"><span class="cp-live_dot" aria-hidden="true"></span><span data-live-when>Today at PDH</span></p>
+          <a class="cp-live_docs" href="/doctors/" data-live-docs>
+            <strong class="cp-live_num" data-live-num>{doctors.length}</strong>
+            <span data-live-doclbl>doctors in our directory</span>
+            <Icon name="arrow" />
+          </a>
+          <div class="cp-live_open">
+            <span class="cp-live_lbl" data-live-openlbl>Open 24/7</span>
+            <ul data-live-list>{alwaysOpen.slice(0, 5).map((s) => <li><a href={`/services/${s.slug}/`}>{s.name}</a></li>)}</ul>
           </div>
         </div>
       </div>
@@ -268,13 +287,28 @@ const faqs = [
   import { heartbeatAll } from '../../scripts/heartbeat';
   const root = document.querySelector('[data-cp]');
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // Heading rules: the heart signature line, as wide as the heading's text, under every section heading
-  if (root) {
-    root.querySelectorAll('.cp-h2').forEach((h) => {
-      const r = document.createElement('span'); r.className = 'cp-rule'; r.setAttribute('aria-hidden', 'true');
-      h.insertAdjacentElement('afterend', r);
-    });
-    heartbeatAll('.cp-rule', root);
+  // The heart signature line sits under the main headline only (one motif, used sparingly)
+  if (root) heartbeatAll('.cp-rule', root);
+  // Today at PDH: pick today's numbers using the clock in Manila, whatever the visitor's own time zone
+  const liveEl = root?.querySelector<HTMLElement>('[data-live]');
+  if (liveEl) {
+    try {
+      const data = JSON.parse(liveEl.dataset.live || '{}');
+      const parts = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Manila', weekday: 'short', hour: 'numeric', minute: '2-digit', hour12: false }).formatToParts(new Date()).map((p) => [p.type, p.value]));
+      const dayIdx = data.week.indexOf(parts.weekday), mins = (+parts.hour % 24) * 60 + +parts.minute;
+      const long = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][dayIdx];
+      const set = (sel: string, t: string) => { const e = root!.querySelector(sel); if (e) e.textContent = t; };
+      const clock = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Manila', hour: 'numeric', minute: '2-digit' }).format(new Date());
+      set('[data-live-when]', `Today at PDH · ${long}, ${clock}`);
+      set('[data-live-num]', String(data.days[parts.weekday]));
+      set('[data-live-doclbl]', `doctors hold clinic on ${long}s`);
+      root!.querySelector('[data-live-docs]')?.setAttribute('href', `/doctors/?day=${parts.weekday}`);
+      const open = data.services.filter((s: any) => s.week === 'always' || (s.week[dayIdx] && mins >= s.week[dayIdx][0] && mins < s.week[dayIdx][1]));
+      const show = [...open.filter((s: any) => s.week !== 'always'), ...open.filter((s: any) => s.week === 'always')].slice(0, 5);
+      set('[data-live-openlbl]', `Open right now · ${open.length} services`);
+      const list = root!.querySelector('[data-live-list]');
+      if (list) list.innerHTML = show.map((s: any) => `<li><a href="/services/${s.slug}/">${s.name}</a></li>`).join('') + (open.length > show.length ? '<li><a href="/services/">All services</a></li>' : '');
+    } catch (e) { /* the static fallback stays */ }
   }
   // Video: the Vimeo player is created only when the visitor presses play (dnt=1: no tracking cookies)
   root?.querySelectorAll('[data-cp-video]').forEach((box) => {
@@ -326,28 +360,30 @@ const faqs = [
 
   .cp-hero { position: relative; overflow: hidden; padding: 0 0 32px; background: #fbfbfa; }
   /* PDH's own hero photo (doctor with stethoscope) as the backdrop, fading into the page on the text side */
-  /* Hero photo: the PDH lobby (supplied by Sue, 7 Dec 2026). Phones and tablets: a banner above the words. Desktop: on the
+  /* Hero photo: a PDH doctor with a mother and her newborn (faces first, 9 Dec 2026). Phones and tablets: a banner above the words. Desktop: on the
      right, sized so both faces stay clear of the search card, fading into the page on its left and bottom edges. */
-  .cp-hero_bg { position: absolute; top: 0; left: 0; width: 100%; height: 300px; object-fit: cover; object-position: center 78%; pointer-events: none; }
-  .cp-hero_fade { position: absolute; left: 0; right: 0; top: 0; height: 301px; pointer-events: none; background: linear-gradient(180deg, rgba(251,251,250,0) 30%, rgba(251,251,250,0.72) 52%, rgba(251,251,250,0.93) 72%, #fbfbfa 100%); }
+  .cp-hero_bg { position: absolute; top: 0; left: 0; width: 100%; height: 320px; object-fit: cover; object-position: 58% 12%; pointer-events: none; }
+  .cp-hero_fade { position: absolute; left: 0; right: 0; top: 0; height: 321px; pointer-events: none; background: linear-gradient(180deg, rgba(251,251,250,0) 46%, rgba(251,251,250,0.7) 64%, rgba(251,251,250,0.94) 80%, #fbfbfa 100%); }
   /* phones: the headline sits over the faded lower part of the photo, which saves a screen-third of scrolling */
   .cp-hero_copy { text-shadow: 0 0 2px #fbfbfa, 0 0 14px rgba(251,251,250,0.95), 0 0 26px rgba(251,251,250,0.9); }
   .cp-hero_glow { display: none; }
   @media (min-width: 900px) {
     .cp-hero { --ph: clamp(520px, 47vw, 780px); }
-    .cp-hero_bg { position: absolute; top: 0; left: 42%; right: 0; width: 58%; max-width: none; height: var(--ph); object-position: center 100%; }
+    .cp-hero_bg { position: absolute; top: 0; left: 42%; right: 0; width: 58%; max-width: none; height: var(--ph); object-position: 62% 30%; }
     .cp-hero_fade { inset: 0; height: auto; background: linear-gradient(90deg, #fbfbfa 0%, #fbfbfa 42%, rgba(251,251,250,0.8) 48%, rgba(251,251,250,0) 60%), linear-gradient(180deg, rgba(251,251,250,0) calc(var(--ph) - 90px), #fbfbfa var(--ph)); }
     .cp-hero_glow { display: block; }
   }
 
   .cp-hero_glow { position: absolute; inset: 0; pointer-events: none;
     background: radial-gradient(55% 75% at 8% 0%, rgba(0,163,165,0.20), transparent 70%), radial-gradient(35% 50% at 100% 100%, rgba(255,116,2,0.10), transparent 70%); }
-  .cp-hero_grid { position: relative; display: grid; gap: 18px; margin-top: 138px; grid-template-areas: "copy" "card" "more"; }
+  .cp-hero_grid { position: relative; display: grid; gap: 18px; margin-top: 196px; grid-template-areas: "copy" "card" "live" "more"; }
+  .cp-hero_live { grid-area: live; min-width: 0; }
   .cp-hero_copy { grid-area: copy; text-align: left; }
   .cp-hero_cardwrap { grid-area: card; }
   .cp-hero_more { grid-area: more; }
   @media (min-width: 900px) { .cp-hero { padding: 64px 0 40px; } .cp-hero_grid { margin-top: 8px; } .cp-hero_copy { text-shadow: none; }
-    .cp-hero_grid { grid-template-columns: minmax(0, min(800px, 56%)) 1fr; grid-template-areas: "copy ." "card ." "more ."; row-gap: 18px; align-items: start; } }
+    .cp-hero_grid { grid-template-columns: minmax(0, min(800px, 56%)) 1fr; grid-template-areas: "copy ." "card live" "more live"; gap: 18px 32px; align-items: start; }
+    .cp-hero_live { align-self: end; justify-self: end; width: min(100%, 400px); margin-bottom: 72px; } }
   .cp-h1 { font-size: clamp(2.6rem, 1.4rem + 3.6vw, 4.4rem); line-height: 0.98; letter-spacing: -0.045em; font-weight: 600; max-width: 12ch; margin: 12px 0 0.3em; }
   .cp-lead { max-width: 46ch; margin: 0 0 18px; font-size: clamp(1rem, 0.9rem + 0.4vw, 1.15rem); color: var(--ink-soft); }
   /* The card: two equal searches, doctor and service */
@@ -455,6 +491,21 @@ const faqs = [
   .cp-floor { margin-top: 18px; }
   :global(.cp-rule) { display: block; height: 48px; width: 128px; max-width: 100%; margin: -16px 0 6px; }
   .cp-hero_rule { margin: 4px 0 0; }
+  /* Today at PDH: a light glass card, live from the published schedules */
+  .cp-live { display: grid; gap: 10px; padding: 16px 18px; border-radius: 22px; background: rgba(255,255,255,0.86); border: 1px solid rgba(0,124,126,0.18); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 18px 44px rgba(0,92,94,0.16); }
+  .cp-live_when { display: flex; align-items: center; gap: 9px; margin: 0; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--pdh-teal-text); }
+  .cp-live_dot { width: 9px; height: 9px; border-radius: 50%; background: #17a34a; box-shadow: 0 0 0 0 rgba(23,163,74,0.55); animation: cp-pulse 2.4s infinite; }
+  @keyframes cp-pulse { 70% { box-shadow: 0 0 0 9px rgba(23,163,74,0); } 100% { box-shadow: 0 0 0 0 rgba(23,163,74,0); } }
+  @media (prefers-reduced-motion: reduce) { .cp-live_dot { animation: none; } }
+  .cp-live_docs { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 10px; color: var(--ink); text-decoration: none; font-size: 1rem; }
+  .cp-live_num { font-family: var(--font-head); font-size: clamp(2.4rem, 1.9rem + 2vw, 3.4rem); line-height: 0.9; letter-spacing: -0.04em; font-weight: 600; color: var(--heading); }
+  .cp-live_docs :global(svg) { width: 18px; height: 18px; align-self: center; color: var(--pdh-teal-text); transition: transform 0.25s; }
+  .cp-live_docs:hover :global(svg) { transform: translateX(4px); }
+  .cp-live_open { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+  .cp-live_lbl { font-size: 0.82rem; font-weight: 700; color: #11793a; }
+  .cp-live_open :global(ul) { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; }
+  .cp-live_open :global(a) { display: inline-flex; align-items: center; min-height: 32px; padding: 2px 11px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--ink); text-decoration: none; font-size: 0.84rem; font-weight: 600; }
+  .cp-live_open :global(a:hover) { border-color: var(--pdh-teal); color: var(--pdh-teal-text); }
   .cp-floor { margin-top: 28px; }
   .cp-floor_head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin-bottom: 12px; }
   .cp-floor_blurb { font-size: 0.92rem; color: var(--ink-soft); }
