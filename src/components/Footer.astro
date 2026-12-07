@@ -70,6 +70,7 @@ const p = site.phones;
   .foot-corner { display: flex; align-items: flex-end; gap: 18px; margin-left: auto; }
   /* phones: the round launcher sits in the bottom-right corner, so the group stops short of it */
   @media (max-width: 899px) { .foot-corner { margin-right: 54px; gap: 12px; } .foot-corner .foot-seal img { width: 72px; } .foot-feedback { white-space: nowrap; } }
+  @media (max-width: 479px) { .foot-corner { flex-direction: column-reverse; align-items: flex-end; } }
   .foot-seal { display: block; flex: none; }
   .foot-seal img { display: block; width: 92px; height: auto; }
   .foot-feedback { box-shadow: 0 10px 24px rgba(0,0,0,0.22); }
