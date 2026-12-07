@@ -1,7 +1,7 @@
 ---
 // PDH assistant: the mascot launcher opens the KRISS chat widget (site.links.krissWidget, supplied by Sue
-// on 7 Dec 2026). The widget script is fetched only when the visitor first presses the launcher, so a page
-// on its own loads nothing from outside. The widget's own round bubble is hidden; ours is the only launcher.
+// on 7 Dec 2026). The widget script is fetched in the background once a page has finished loading, so the chat opens
+// at once when tapped (Sue, 9 Dec 2026). The widget's own round bubble is hidden; ours is the only launcher.
 import { site } from '../lib/data';
 const w = site.links.krissWidget;
 ---
@@ -15,31 +15,44 @@ const w = site.links.krissWidget;
   (function () {
     var btn = document.querySelector('[data-kriss-toggle]');
     if (!btn) return;
-    var state = 'idle', label = btn.querySelector('.kriss-lbl'), text = label ? label.textContent : '';
+    // The widget is fetched and set up quietly once the page has finished loading, so a tap opens the chat
+    // at once instead of waiting for the download (Sue, 9 Dec 2026: open within a second).
+    var state = 'idle', wantOpen = false, label = btn.querySelector('.kriss-lbl'), text = label ? label.textContent : '';
     function box() { return document.getElementById('cgptcb-chat-box-container'); }
     function isOpen() { var b = box(); return !!b && b.classList.contains('open'); }
-    function done() { btn.removeAttribute('aria-busy'); if (label) label.textContent = text; }
-    // Open the chat the way the widget itself does: press its own button. That is what loads the
-    // conversation into the window; calling Kriss.show() alone only reveals an empty window.
+    function busy(on) { if (on) { btn.setAttribute('aria-busy', 'true'); if (label) label.textContent = 'Opening…'; } else { btn.removeAttribute('aria-busy'); if (label) label.textContent = text; } }
+    // Open the chat the way the widget itself does: press its own button (that is what loads the conversation)
     function open(tries) {
       var own = document.getElementById('cgptcb-chat-circle');
       if (own && !isOpen()) own.click();
-      if (!isOpen() && tries > 0) return setTimeout(function () { open(tries - 1); }, 300);
-      state = 'ready'; done();
+      if (!isOpen() && tries > 0) return setTimeout(function () { open(tries - 1); }, 120);
+      wantOpen = false; busy(false);
     }
     function close() { var t = document.getElementById('cgptcb-chat-box-toggle'); if (t) t.click(); else { try { window.Kriss.hide(); } catch (e) {} } }
-    btn.addEventListener('click', function () {
-      if (state === 'loading') return;
-      if (state === 'ready') { if (isOpen()) close(); else open(3); return; }
-      state = 'loading'; btn.setAttribute('aria-busy', 'true'); if (label) label.textContent = 'Opening…';
+    function whenReady(tries) {
+      if (document.getElementById('cgptcb-chat-circle')) { state = 'ready'; if (wantOpen) open(20); return; }
+      if (tries > 0) return setTimeout(function () { whenReady(tries - 1); }, 100);
+      state = 'ready'; if (wantOpen) open(20);
+    }
+    function load() {
+      if (state !== 'idle') return;
+      state = 'loading';
       var s = document.createElement('script');
-      s.src = btn.getAttribute('data-kriss-script');
+      s.src = btn.getAttribute('data-kriss-script'); s.async = true;
       s.onload = function () {
-        try { window.Kriss.init({ p_id: btn.getAttribute('data-kriss-id'), p_key: btn.getAttribute('data-kriss-key') }); } catch (e) { state = 'idle'; return done(); }
-        open(40);
+        try { window.Kriss.init({ p_id: btn.getAttribute('data-kriss-id'), p_key: btn.getAttribute('data-kriss-key') }); } catch (e) { state = 'idle'; wantOpen = false; return busy(false); }
+        whenReady(100);
       };
-      s.onerror = function () { state = 'idle'; done(); };
+      s.onerror = function () { state = 'idle'; wantOpen = false; busy(false); };
       document.head.appendChild(s);
+    }
+    function warm() { (window.requestIdleCallback || function (f) { setTimeout(f, 600); })(load, { timeout: 2500 }); }
+    if (document.readyState === 'complete') warm(); else window.addEventListener('load', warm);
+    // a finger or pointer heading for the launcher starts the load even earlier
+    ['pointerenter', 'touchstart', 'focus'].forEach(function (ev) { btn.addEventListener(ev, load, { passive: true }); });
+    btn.addEventListener('click', function () {
+      if (state === 'ready') { if (isOpen()) close(); else open(20); return; }
+      wantOpen = true; busy(true); load();
     });
   })();
 </script>

@@ -439,7 +439,7 @@
     }
   },
   "carePhotos": {
-    "_note": "PDH's own photos of staff with patients, used as the page-top photo so every page opens on people, not rooms (Sue, 7 Dec 2026). 'pos' is the crop focus.",
+    "_note": "PDH's own photos of staff with patients, used as the page-top photo so every page opens on people, not rooms (Sue, 7 Dec 2026). 'pos' is the crop focus. Each photo is used at the top of one page only (9 Dec 2026): motherBaby About, scan Services, checkup Doctors, lab Packages, bedside Rooms, explaining HMO, team Book, infoDesk Contact. Service pages open on their own department photo; doctor profiles and the Privacy page have no top photo.",
     "motherBaby": {
       "src": "/photos/pillar-compassion.webp",
       "alt": "A PDH doctor smiling with a mother and her newborn",
@@ -474,6 +474,11 @@
       "src": "/photos/news-community-group.webp",
       "alt": "PDH staff and community members with hands on their hearts",
       "pos": "center 35%"
+    },
+    "infoDesk": {
+      "src": "/photos/pdh-lobby.webp",
+      "alt": "The Information desk in the PDH lobby",
+      "pos": "center 55%"
     }
   }
 }

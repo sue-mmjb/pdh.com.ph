@@ -4,7 +4,7 @@ import PageHero from '../components/PageHero.astro';
 import { site } from '../lib/data';
 ---
 <Base title="Privacy Policy" description={`Data Privacy Notice of ${site.name} under the Data Privacy Act of 2012 (RA 10173).`}>
-  <PageHero photo={site.carePhotos.motherBaby.src} photoAlt={site.carePhotos.motherBaby.alt} photoPos={site.carePhotos.motherBaby.pos} eyebrow="Data Privacy Notice" title="Your privacy matters" lead={`At ${site.name}, we value your privacy and are committed to protecting your personal information in accordance with the ${site.privacy.law}, its Implementing Rules and Regulations, and other applicable laws and regulations.`} />
+  <PageHero eyebrow="Data Privacy Notice" title="Your privacy matters" lead={`At ${site.name}, we value your privacy and are committed to protecting your personal information in accordance with the ${site.privacy.law}, its Implementing Rules and Regulations, and other applicable laws and regulations.`} />
   <section class="section">
     <div class="container" style="max-width:800px">
 

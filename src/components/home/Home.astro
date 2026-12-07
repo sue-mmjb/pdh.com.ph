@@ -16,7 +16,7 @@ import VisitPlanner from '../VisitPlanner.astro';
 const er = site.phones.emergency;
 const info = site.phones.information;
 // Featured services grouped by what the patient needs; each card names its floor and hours
-const featuredSlugs = ['emergency-room', 'icu', 'nicu', 'operating-room', 'laboratory', 'radiology', 'multi-diagnostic-center', 'ob-ultrasound', 'hemodialysis-center', 'physical-medicine-rehabilitation', 'pulmonary', 'pharmacy', 'outpatient-clinics', 'eye-center', 'dental-services'];
+const featuredSlugs = ['icu', 'nicu', 'operating-room', 'laboratory', 'radiology', 'multi-diagnostic-center', 'ob-ultrasound', 'hemodialysis-center', 'physical-medicine-rehabilitation', 'pulmonary', 'pharmacy', 'outpatient-clinics', 'eye-center', 'dental-services'];
 const careGroups = groupByCategory(featuredSlugs.map((slug) => services.find((x) => x.slug === slug)).filter((x) => !!x));
 // Real PDH people for the hero: doctors with photos PDH publishes, and PDH staff with patients from PDH's own slides
 const faces = doctors.filter((d) => d.photo).slice(0, 6);
@@ -29,7 +29,7 @@ const people = [
 const leadShort = site.hero.text.split('. ')[0] + '.';
 const entry = [
   { title: 'I need help now', text: 'The Emergency Room is on the Ground Floor and open 24/7. Call first if you can.', cta: 'Call the ER', href: `tel:${er.tel}`, cls: 'btn-emergency', art: '/services/emergency-room.webp', artAlt: 'The Emergency Room entrance at PDH', note: `${er.display} · mobile ${er.mobile}`, confirm: true },
-  { title: 'I want to see a doctor', text: `${doctors.length} doctors in the directory with clinic schedules and room numbers. Outpatient clinics on the 3rd to 6th floors, by appointment.`, cta: 'Find a doctor', href: '/doctors/', cls: 'btn-primary', art: '/services/outpatient-clinics.webp', artAlt: 'The Outpatient Department desk at PDH', note: 'Search by name or specialty' },
+  { title: 'I want to see a doctor', text: `${doctors.length} doctors in the directory with clinic schedules and room numbers. Outpatient clinics on the 3rd to 6th floors, by appointment.`, cta: 'Find a doctor', href: '/doctors/', cls: 'btn-primary', art: '/photos/svc-consultation.webp', artAlt: 'A PDH doctor listening to a patient’s heart', note: 'Search by name or specialty' },
   { title: 'I need a hospital service', text: 'Find laboratory tests, imaging, dialysis, rehabilitation and other services, with hours, locations and contact details.', cta: 'Find a service', href: '/services/', cls: 'btn-primary', art: '/photos/svc-ob-ultrasound.webp', artAlt: 'A patient having an ultrasound scan at PDH', note: 'Search by service or need' },
 ];
 // FAQ answers use only facts already published by PDH (see CONFIRM.md for sources).
@@ -329,8 +329,10 @@ const faqs = [
   /* PDH's own hero photo (doctor with stethoscope) as the backdrop, fading into the page on the text side */
   /* Hero photo: the PDH lobby (supplied by Sue, 7 Dec 2026). Phones and tablets: a banner above the words. Desktop: on the
      right, sized so both faces stay clear of the search card, fading into the page on its left and bottom edges. */
-  .cp-hero_bg { display: block; width: 100%; height: 290px; object-fit: cover; object-position: center 78%; pointer-events: none; }
-  .cp-hero_fade { position: absolute; left: 0; right: 0; top: 230px; height: 61px; pointer-events: none; background: linear-gradient(180deg, rgba(251,251,250,0) 0%, #fbfbfa 100%); }
+  .cp-hero_bg { position: absolute; top: 0; left: 0; width: 100%; height: 300px; object-fit: cover; object-position: center 78%; pointer-events: none; }
+  .cp-hero_fade { position: absolute; left: 0; right: 0; top: 0; height: 301px; pointer-events: none; background: linear-gradient(180deg, rgba(251,251,250,0) 30%, rgba(251,251,250,0.72) 52%, rgba(251,251,250,0.93) 72%, #fbfbfa 100%); }
+  /* phones: the headline sits over the faded lower part of the photo, which saves a screen-third of scrolling */
+  .cp-hero_copy { text-shadow: 0 0 2px #fbfbfa, 0 0 14px rgba(251,251,250,0.95), 0 0 26px rgba(251,251,250,0.9); }
   .cp-hero_glow { display: none; }
   @media (min-width: 900px) {
     .cp-hero { --ph: clamp(520px, 47vw, 780px); }
@@ -341,11 +343,11 @@ const faqs = [
 
   .cp-hero_glow { position: absolute; inset: 0; pointer-events: none;
     background: radial-gradient(55% 75% at 8% 0%, rgba(0,163,165,0.20), transparent 70%), radial-gradient(35% 50% at 100% 100%, rgba(255,116,2,0.10), transparent 70%); }
-  .cp-hero_grid { position: relative; display: grid; gap: 18px; margin-top: 8px; grid-template-areas: "copy" "card" "more"; }
+  .cp-hero_grid { position: relative; display: grid; gap: 18px; margin-top: 138px; grid-template-areas: "copy" "card" "more"; }
   .cp-hero_copy { grid-area: copy; text-align: left; }
   .cp-hero_cardwrap { grid-area: card; }
   .cp-hero_more { grid-area: more; }
-  @media (min-width: 900px) { .cp-hero { padding: 64px 0 40px; }
+  @media (min-width: 900px) { .cp-hero { padding: 64px 0 40px; } .cp-hero_grid { margin-top: 8px; } .cp-hero_copy { text-shadow: none; }
     .cp-hero_grid { grid-template-columns: minmax(0, min(800px, 56%)) 1fr; grid-template-areas: "copy ." "card ." "more ."; row-gap: 18px; align-items: start; } }
   .cp-h1 { font-size: clamp(2.6rem, 1.4rem + 3.6vw, 4.4rem); line-height: 0.98; letter-spacing: -0.045em; font-weight: 600; max-width: 12ch; margin: 12px 0 0.3em; }
   .cp-lead { max-width: 46ch; margin: 0 0 18px; font-size: clamp(1rem, 0.9rem + 0.4vw, 1.15rem); color: var(--ink-soft); }

@@ -458,3 +458,9 @@ details.acc .body { padding: 0 16px 16px; color: var(--ink-soft); }
 .bottombar { background: linear-gradient(100deg, #007a7d 0%, #00979a 55%, #17a9a5 100%); }
 .site-nav.open { background: linear-gradient(160deg, #007a7d 0%, #00979a 100%); }
 
+/* Ripple texture (image supplied by Sue, 9 Dec 2026; softened) behind every plain white area. It is fixed to the
+   screen and drifts very slowly; cards and coloured bands sit on top of it. Still under reduced motion. */
+body { background: #fdfdfc; }
+body::before { content: ""; position: fixed; inset: -6%; z-index: -1; pointer-events: none; background: url('/photos/ripple.webp') center / cover no-repeat; opacity: 0.42; animation: ripple-drift 48s ease-in-out infinite alternate; }
+@keyframes ripple-drift { from { transform: translate3d(-2%, -1.5%, 0) scale(1); } to { transform: translate3d(2%, 1.5%, 0) scale(1.06); } }
+@media (prefers-reduced-motion: reduce) { body::before { animation: none; } }
