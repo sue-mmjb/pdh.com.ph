@@ -492,3 +492,19 @@ body::before { content: ""; position: fixed; inset: -6%; z-index: -1; pointer-ev
   #cgptcb-chat-box-container { right: calc(var(--rail-w) + 4px) !important; left: 8px !important; width: auto !important; max-width: none !important; top: 72px !important; bottom: 12px !important; height: auto !important; }
   .foot-corner { margin-right: 0 !important; }
 }
+
+/* Phones: the header and the side rail are one connected shape (an upside-down L), Sue 9 Dec 2026.
+   One soft glassy teal, no orange outline, a rounded inner corner where they meet, and a light shadow so it
+   floats without shouting. The page still keeps its clear column, so nothing is covered. */
+@media (max-width: 899px) {
+  :root { --rail-w: 54px; --shell: rgba(0, 143, 146, 0.86); }
+  .site-header { margin-right: calc(-1 * var(--rail-w)); padding: 6px 4px 0 var(--gutter); }
+  .site-header .bar { max-width: none; min-height: 50px; border: 0; border-radius: 24px 22px 0 24px; background: var(--shell); -webkit-backdrop-filter: blur(12px) saturate(1.3); backdrop-filter: blur(12px) saturate(1.3); box-shadow: 0 6px 18px rgba(0, 72, 74, 0.14); }
+  .siderail { top: 56px; right: 4px; transform: none; width: 46px; max-height: calc(100dvh - 130px); padding: 4px 3px 6px; gap: 1px; border: 0; border-radius: 0 0 23px 23px; overflow: visible; background: var(--shell); -webkit-backdrop-filter: blur(12px) saturate(1.3); backdrop-filter: blur(12px) saturate(1.3); box-shadow: 0 10px 18px rgba(0, 72, 74, 0.14); }
+  /* the rounded inside corner where the bar turns down into the rail */
+  .siderail::before { content: ""; position: absolute; top: 0; left: -18px; width: 18px; height: 18px; pointer-events: none; background: radial-gradient(circle at 0 100%, transparent 17.5px, var(--shell) 18px); }
+  .siderail a { min-height: clamp(34px, calc((100dvh - 190px) / 11.5), 44px); border-radius: 12px; }
+  .siderail a.book, .siderail a.emergency { margin: 1px 1px 0; }
+  .siderail a[aria-current="page"] { box-shadow: none; background: rgba(255, 255, 255, 0.24); }
+}
+
