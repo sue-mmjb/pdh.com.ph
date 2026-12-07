@@ -1,47 +1,35 @@
 ---
-// Kriss.ai placeholder slot. This is NOT a chatbot: the live widget is plugged in here later by the Kriss team.
-// It never covers page content (small bubble, bottom-right) and always shows the ER contact first.
+// KRISS, PDH's AI assistant: the launcher opens Iozera's chatbot (site.links.kriss) inside this panel.
+// The chatbot is a separate app shown in a frame and is loaded only when the visitor opens the panel.
+// The frame is the chat that site.links.kriss itself loads (site.links.krissEmbed); that page wraps it in a
+// fixed 900x500 box on a mock site, which does not fit a panel. "Open in a new tab" goes to the full page.
+// The ER number stays in the panel footer. Decision: Sue, 7 Dec 2026.
 import { site } from '../lib/data';
 import Icon from './Icon.astro';
 import ToConfirm from './ToConfirm.astro';
 const er = site.phones.emergency;
 ---
-<button class="kriss-bubble" type="button" aria-expanded="false" aria-controls="kriss-panel" aria-label="Need help? Open the assistant placeholder" data-kriss-toggle>
+<button class="kriss-bubble" type="button" aria-expanded="false" aria-controls="kriss-panel" aria-label="Need help? Chat with KRISS, PDH's AI assistant" data-kriss-toggle>
   <img class="kriss-face" src="/brand/pdh-mascot-face.webp" alt="" width="192" height="192" decoding="async" />
   <span class="kriss-lbl">Need help?</span>
 </button>
 
-<section class="kriss-panel" id="kriss-panel" hidden aria-labelledby="kriss-title" data-kriss-panel>
-  <div class="kriss-head">
-    <span class="dot icon-circle" style="margin:0;width:36px;height:36px" aria-hidden="true"><Icon name="sparkle" /></span>
+<section class="kriss-panel kriss-chat" id="kriss-panel" hidden aria-labelledby="kriss-title" data-kriss-panel data-kriss-src={site.links.krissEmbed}>
+  <div class="kriss-chat_head">
+    <span class="kriss-chat_mark" aria-hidden="true"><Icon name="emergency" /></span>
     <div>
-      <h2 id="kriss-title">Kriss.ai assistant (placeholder)</h2>
-      <p>This bubble is a placeholder slot on the prototype, not a working assistant. A separate working demo exists; the link below opens it in a new tab.</p>
+      <h2 id="kriss-title">KRISS</h2>
+      <p>PDH’s AI assistant</p>
     </div>
-    <button class="kriss-close" type="button" aria-label="Close" data-kriss-close>×</button>
+    <button class="kriss-close" type="button" aria-label="Close the assistant" data-kriss-close>×</button>
   </div>
-
-  <div class="kriss-er">
-    <strong>Emergency? Call the ER first.</strong>
-    <p><a href={`tel:${er.tel}`}>{er.display}</a> <ToConfirm note={er.note} /><br />
-    Mobile: <a href={`tel:${er.mobileTel}`}>{er.mobile}</a></p>
-    <p class="small" style="margin:0">ER is on the Ground Floor, open 24/7. {site.address.full}.
-      <a href="/contact/#directions">Directions</a></p>
+  <div class="kriss-chat_body" data-kriss-body>
+    <p class="kriss-chat_wait">Opening the assistant…</p>
   </div>
-
-  <div class="kriss-links">
-    <a href="/doctors/"><Icon name="search" /> Find a doctor</a>
-    <a href="/hmo-philhealth/"><Icon name="card" /> HMO help</a>
-    <a href="/book/"><Icon name="calendar" /> Book</a>
-    <a href={`tel:${er.tel}`}><Icon name="emergency" /> Emergency</a>
-  </div>
-  <p class="kriss-human"><strong>Prefer to talk to a person?</strong></p>
-  <div class="kriss-links">
-    <a href={`tel:${site.phones.information.tel}`}><Icon name="phone" /> Call Information</a>
-    <a href={site.social.messenger.url} target="_blank" rel="noopener"><Icon name="message" /> Message PDH</a>
-  </div>
-  <a class="btn btn-outline btn-sm" href="https://paranaque-hospital-chatbot.vercel.app/" target="_blank" rel="noopener" style="width:100%;margin-top:12px">Open the chatbot demo <Icon name="external" /></a>
-  <p class="kriss-foot">The demo opens in a new tab and is not part of this prototype. The live assistant will never diagnose, triage, give medication advice, or ask for symptoms.</p>
+  <p class="kriss-chat_foot">
+    <span>For emergencies call <a href={`tel:${er.tel}`}>{er.display}</a>. <ToConfirm note={er.note} /></span>
+    <a href={site.links.kriss} target="_blank" rel="noopener">Open in a new tab</a>
+  </p>
 </section>
 
 <script is:inline>
@@ -50,10 +38,24 @@ const er = site.phones.emergency;
     var panel = document.querySelector('[data-kriss-panel]');
     var close = document.querySelector('[data-kriss-close]');
     if (!btn || !panel) return;
+    var loaded = false;
     function setOpen(open) {
       panel.hidden = !open;
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      if (open) { (panel.querySelector('a, button') || panel).focus(); } else { btn.focus(); }
+      document.documentElement.classList.toggle('kriss-open', open);
+      // The assistant is loaded only when the visitor opens it, never with the page
+      if (open && !loaded) {
+        loaded = true;
+        var f = document.createElement('iframe');
+        f.src = panel.getAttribute('data-kriss-src');
+        f.title = 'KRISS, PDH AI assistant';
+        f.className = 'kriss-chat_frame';
+        f.setAttribute('allow', 'microphone; clipboard-write');
+        var body = panel.querySelector('[data-kriss-body]');
+        f.addEventListener('load', function () { var w = body.querySelector('.kriss-chat_wait'); if (w) w.remove(); });
+        body.appendChild(f);
+      }
+      if (open) { close ? close.focus() : panel.focus(); } else { btn.focus(); }
     }
     btn.addEventListener('click', function () { setOpen(panel.hidden); });
     close && close.addEventListener('click', function () { setOpen(false); });

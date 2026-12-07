@@ -127,7 +127,10 @@
     "labResults": "https://lis.pdh.com.ph/",
     "hmoOnlineApproval": "https://docs.google.com/forms/d/e/1FAIpQLSfGbbyaFRjyniWhqtGDN7iIRPqERjcXCGzobQlQkLESc1JbFg/viewform",
     "feedback": "https://cempia.com/mph/eQrmph?branchID=83",
-    "currentSite": "https://pdh.com.ph/"
+    "currentSite": "https://pdh.com.ph/",
+    "kriss": "https://paranaque-hospital-chatbot.vercel.app/",
+    "krissEmbed": "https://app.customgpt.ai/projects/64568/ask/?rs=embed&embed=1&shareable_slug=e16fbe65bf9d5af0047fdc1b7c820be3",
+    "_krissNote": "kriss is Iozera's chatbot page for PDH (supplied by Sue, 7 Dec 2026). That page is a mock site with the chat fixed at 900x500 in the middle, so it does not fit a side panel; krissEmbed is the chat frame that same page loads (read from the page itself), shown in the panel at full size."
   },
   "stats": [
     {
