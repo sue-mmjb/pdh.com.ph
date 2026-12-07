@@ -30,3 +30,29 @@ export function cardMotion(): void {
   window.addEventListener('resize', update);
   update();
 }
+
+// Parallax depth for photo backdrops (direction: the AKQA Rolls-Royce reference Sue supplied, toned down
+// for a hospital): the photo travels a little slower than the page, so it sits "behind" the words.
+// An element opts in with data-parallax="0.12" (the share of the scroll it lags by). Its CSS reads --plx.
+// Never under reduced motion.
+export function parallax(): void {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const els = Array.from(document.querySelectorAll<HTMLElement>('[data-parallax]'));
+  if (!els.length) return;
+  document.documentElement.classList.add('plx-on');
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const vh = window.innerHeight;
+    els.forEach((el) => {
+      const host = (el.closest('section') || el.parentElement) as HTMLElement;
+      const r = host.getBoundingClientRect();
+      if (r.bottom < -200 || r.top > vh + 200) return;
+      const f = parseFloat(el.dataset.parallax || '0.12');
+      el.style.setProperty('--plx', `${(-(r.top + r.height / 2 - vh / 2) * f).toFixed(1)}px`);
+    });
+  };
+  window.addEventListener('scroll', () => { if (!ticking) { ticking = true; window.requestAnimationFrame(update); } }, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+}

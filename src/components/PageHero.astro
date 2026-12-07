@@ -9,7 +9,7 @@ const small = photo ? photo.replace(/\.(webp|jpg)$/, '-800.webp') : '';
 const srcset = photo && small !== photo && existsSync(`public${small}`) ? `${small} 800w, ${photo} 1600w` : undefined;
 ---
 <section class={`page-hero${photo ? ' page-hero_photo' : ''}`}>
-  {photo && <img class="page-hero_bg" src={photo} srcset={srcset} sizes={srcset ? "(max-width: 899px) 55vw, 100vw" : undefined} alt={photoAlt} width="430" height="240" fetchpriority="high" decoding="async" style={`object-position:${photoPos}`} />}
+  {photo && <img class="page-hero_bg" data-parallax="0.14" src={photo} srcset={srcset} sizes={srcset ? "(max-width: 899px) 55vw, 100vw" : undefined} alt={photoAlt} width="430" height="240" fetchpriority="high" decoding="async" style={`object-position:${photoPos}`} />}
   {photo && <div class="page-hero_fade" aria-hidden="true"></div>}
   <div class="container page-hero_in">
     {crumbs.length > 0 && (
