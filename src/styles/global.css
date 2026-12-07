@@ -394,5 +394,6 @@ details.acc .body { padding: 0 16px 16px; color: var(--ink-soft); }
 @media (max-width: 899px) { .kb-open .bottombar, .kb-open .kriss-bubble { display: none; } .kb-open body { padding-bottom: 0; } }
 
 /* KRISS chat widget: our mascot launcher is the only button, so the widget's own round bubble stays hidden */
-.cgptcb-chat-bubble, #cgptcb-chat-box-toggle { display: none !important; }
+/* kept in the layout (the widget measures it) but invisible and untouchable; our launcher presses it in code */
+.cgptcb-chat-bubble, #cgptcb-chat-box-toggle { opacity: 0 !important; pointer-events: none !important; }
 .kriss-bubble[aria-busy="true"] { opacity: 0.85; cursor: progress; }

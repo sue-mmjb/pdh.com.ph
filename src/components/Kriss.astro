@@ -17,25 +17,28 @@ const w = site.links.krissWidget;
     if (!btn) return;
     var state = 'idle', label = btn.querySelector('.kriss-lbl'), text = label ? label.textContent : '';
     function box() { return document.getElementById('cgptcb-chat-box-container'); }
-    function isOpen() { var b = box(); if (!b) return false; var cs = getComputedStyle(b); return cs.display !== 'none' && cs.visibility !== 'hidden' && +cs.opacity > 0 && b.getBoundingClientRect().height > 40; }
-    function show(tries) {
-      try { window.Kriss.show(); } catch (e) {}
-      // the widget fetches its settings after init, so the first show can come too early: try again briefly
-      if (!isOpen() && tries > 0) return setTimeout(function () { show(tries - 1); }, 300);
-      state = 'ready'; btn.removeAttribute('aria-busy'); if (label) label.textContent = text;
+    function isOpen() { var b = box(); return !!b && b.classList.contains('open'); }
+    function done() { btn.removeAttribute('aria-busy'); if (label) label.textContent = text; }
+    // Open the chat the way the widget itself does: press its own button. That is what loads the
+    // conversation into the window; calling Kriss.show() alone only reveals an empty window.
+    function open(tries) {
+      var own = document.getElementById('cgptcb-chat-circle');
+      if (own && !isOpen()) own.click();
+      if (!isOpen() && tries > 0) return setTimeout(function () { open(tries - 1); }, 300);
+      state = 'ready'; done();
     }
-    function fail() { state = 'idle'; btn.removeAttribute('aria-busy'); if (label) label.textContent = text; }
+    function close() { var t = document.getElementById('cgptcb-chat-box-toggle'); if (t) t.click(); else { try { window.Kriss.hide(); } catch (e) {} } }
     btn.addEventListener('click', function () {
       if (state === 'loading') return;
-      if (state === 'ready') { if (isOpen()) { try { window.Kriss.hide(); } catch (e) {} } else { show(3); } return; }
+      if (state === 'ready') { if (isOpen()) close(); else open(3); return; }
       state = 'loading'; btn.setAttribute('aria-busy', 'true'); if (label) label.textContent = 'Opening…';
       var s = document.createElement('script');
       s.src = btn.getAttribute('data-kriss-script');
       s.onload = function () {
-        try { window.Kriss.init({ p_id: btn.getAttribute('data-kriss-id'), p_key: btn.getAttribute('data-kriss-key') }); } catch (e) { return fail(); }
-        show(30);
+        try { window.Kriss.init({ p_id: btn.getAttribute('data-kriss-id'), p_key: btn.getAttribute('data-kriss-key') }); } catch (e) { state = 'idle'; return done(); }
+        open(40);
       };
-      s.onerror = fail;
+      s.onerror = function () { state = 'idle'; done(); };
       document.head.appendChild(s);
     });
   })();
