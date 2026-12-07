@@ -45,7 +45,7 @@ const faqs = [
 <div class="cp" data-cp>
   <!-- 1 · Hero: headline, two equal searches (doctor and service), real PDH people -->
   <section class="cp-hero">
-    <img class="cp-hero_bg" src="/photos/pillar-compassion.webp" alt="A PDH doctor with a patient at her bedside" width="1200" height="675" fetchpriority="high" decoding="async" />
+    <img class="cp-hero_bg" src="/photos/hero-lobby.webp" alt="The PDH lobby and Information desk" width="1000" height="1100" fetchpriority="high" decoding="async" />
     <div class="cp-hero_fade" aria-hidden="true"></div>
     <div class="cp-hero_glow" aria-hidden="true"></div>
     <div class="container cp-hero_grid">
@@ -315,14 +315,15 @@ const faqs = [
 
   .cp-hero { position: relative; overflow: hidden; padding: 0 0 32px; background: #fbfbfa; }
   /* PDH's own hero photo (doctor with stethoscope) as the backdrop, fading into the page on the text side */
-  /* Hero photo: a PDH doctor with her patient. Phones and tablets: a banner above the words. Desktop: on the
+  /* Hero photo: the PDH lobby (supplied by Sue, 7 Dec 2026). Phones and tablets: a banner above the words. Desktop: on the
      right, sized so both faces stay clear of the search card, fading into the page on its left and bottom edges. */
-  .cp-hero_bg { display: block; width: 100%; height: 290px; object-fit: cover; object-position: 62% 0%; pointer-events: none; }
+  .cp-hero_bg { display: block; width: 100%; height: 290px; object-fit: cover; object-position: center 78%; pointer-events: none; }
   .cp-hero_fade { position: absolute; left: 0; right: 0; top: 230px; height: 61px; pointer-events: none; background: linear-gradient(180deg, rgba(251,251,250,0) 0%, #fbfbfa 100%); }
   .cp-hero_glow { display: none; }
   @media (min-width: 900px) {
-    .cp-hero_bg { position: absolute; top: 0; left: 44%; width: auto; max-width: none; height: clamp(400px, 42vw, 620px); object-position: left center; }
-    .cp-hero_fade { inset: 0; height: auto; background: linear-gradient(90deg, #fbfbfa 0%, #fbfbfa 45%, rgba(251,251,250,0) 60%), linear-gradient(180deg, rgba(251,251,250,0) calc(clamp(400px, 42vw, 620px) - 150px), #fbfbfa clamp(400px, 42vw, 620px)); }
+    .cp-hero { --ph: clamp(520px, 47vw, 780px); }
+    .cp-hero_bg { position: absolute; top: 0; left: 42%; right: 0; width: 58%; max-width: none; height: var(--ph); object-position: center 100%; }
+    .cp-hero_fade { inset: 0; height: auto; background: linear-gradient(90deg, #fbfbfa 0%, #fbfbfa 42%, rgba(251,251,250,0.8) 48%, rgba(251,251,250,0) 60%), linear-gradient(180deg, rgba(251,251,250,0) calc(var(--ph) - 90px), #fbfbfa var(--ph)); }
     .cp-hero_glow { display: block; }
   }
 
