@@ -540,3 +540,17 @@ h1, h2, .cp-h1, .cp-h2, .vp_h, .next-step_h { font-weight: 500; }
 }
 @media (max-width: 899px) and (max-height: 620px) { .siderail a { font-size: 0.6rem; gap: 1px; } .siderail a svg { width: 19px; height: 19px; } }
 
+/* Live day, date and time in the header (always in view) */
+.hdr-live { display: flex; flex-direction: column; align-items: flex-end; gap: 1px; margin-left: auto; padding: 4px 10px; color: #fff; text-decoration: none; line-height: 1.15; white-space: nowrap; border-radius: 14px; }
+.hdr-live:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
+.hdr-live_time { display: inline-flex; align-items: center; gap: 7px; font-size: 0.82rem; font-weight: 600; letter-spacing: 0.01em; font-variant-numeric: tabular-nums; }
+.hdr-live_sub { font-size: 0.68rem; opacity: 0.86; }
+.hdr-live_dot { width: 8px; height: 8px; border-radius: 50%; background: #5df0a0; box-shadow: 0 0 0 3px rgba(93, 240, 160, 0.22); }
+@media (min-width: 900px) { .header-actions { margin-left: 8px; } .hdr-live { padding: 4px 14px; border-left: 1px solid rgba(255, 255, 255, 0.22); border-radius: 0; } }
+.hdr-live_time { gap: 0; } .hdr-live_dot { margin-right: 7px; }
+@media (min-width: 1200px) and (max-width: 1439px) { .hdr-live_sub, .hdr-live_date { display: none; } .hdr-live { padding: 4px 8px; flex: none; } .hdr-live_time { font-size: 0.78rem; } .site-nav a { padding: 8px 8px; font-size: 0.86rem; } .site-nav { flex: 0 1 auto; } }
+@media (min-width: 1200px) { .hdr-live { flex: none; } }
+/* the narrowest desktop bar has no room for it beside seven links and two buttons */
+@media (min-width: 1200px) and (max-width: 1259px) { .hdr-live { display: none; } }
+@media (max-width: 899px) { .hdr-live { padding: 2px 12px 2px 6px; } .hdr-live_time { font-size: 0.74rem; } .hdr-live_sub { font-size: 0.62rem; } }
+@media (max-width: 359px) { .hdr-live_sub { display: none; } }

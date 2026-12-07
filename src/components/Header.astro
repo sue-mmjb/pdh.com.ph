@@ -1,5 +1,5 @@
 ---
-import { site } from '../lib/data';
+import { site, doctorsPerDay } from '../lib/data';
 import Icon from './Icon.astro';
 import ToConfirm from './ToConfirm.astro';
 const path = Astro.url.pathname;
@@ -45,6 +45,12 @@ const info = site.phones.information;
         ))}
       </ul>
     </nav>
+    <!-- Live day and time in Parañaque, with how many doctors hold clinic today. Always in the header, so it
+         stays in view on every page while scrolling (Sue, 9 Dec 2026). -->
+    <a class="hdr-live" href="/doctors/" data-hdr-live={JSON.stringify(doctorsPerDay)} aria-label="Today at PDH">
+      <span class="hdr-live_time"><span class="hdr-live_dot" aria-hidden="true"></span><span data-hdr-time>Today at PDH</span><span class="hdr-live_date" data-hdr-date></span><span data-hdr-clock></span></span>
+      <span class="hdr-live_sub" data-hdr-sub>Emergency Room open 24/7</span>
+    </a>
     <div class="header-actions">
       <a class="btn btn-sm btn-emergency" href={`tel:${er.tel}`} title={`Emergency: ${er.display}`}>
         <Icon name="emergency" /> <span>Emergency</span>
@@ -67,6 +73,24 @@ const info = site.phones.information;
   <a class="emergency" href={`tel:${er.tel}`} aria-label={`Emergency: call ${er.display}`}><Icon name="emergency" /><span>ER</span></a>
 </nav>
 
+<script is:inline>
+  (function () {
+    var el = document.querySelector('[data-hdr-live]'); if (!el) return;
+    var days; try { days = JSON.parse(el.getAttribute('data-hdr-live')); } catch (e) { return; }
+    function tick() {
+      try {
+        var now = new Date(), o = { timeZone: 'Asia/Manila' };
+        var wd = new Intl.DateTimeFormat('en-US', Object.assign({ weekday: 'short' }, o)).format(now);
+        var time = new Intl.DateTimeFormat('en-US', Object.assign({ hour: 'numeric', minute: '2-digit' }, o)).format(now);
+        var date = new Intl.DateTimeFormat('en-US', Object.assign({ month: 'short', day: 'numeric' }, o)).format(now);
+        el.querySelector('[data-hdr-time]').textContent = wd; el.querySelector('[data-hdr-date]').textContent = ', ' + date; el.querySelector('[data-hdr-clock]').textContent = '\u00a0·\u00a0' + time;
+        el.querySelector('[data-hdr-sub]').textContent = days[wd] + ' doctors in clinic today';
+        el.setAttribute('href', '/doctors/?day=' + wd);
+      } catch (e) {}
+    }
+    tick(); setInterval(tick, 20000);
+  })();
+</script>
 <script is:inline>
   (function () {
     var btn = document.querySelector('[data-nav-toggle]');
