@@ -156,6 +156,43 @@ export function doctorScheduleRows(schedule: string | null | undefined): Schedul
   return [{ days: days.join(', '), time: times.join(' and ') }];
 }
 
+export const WEEK = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+/** Days a doctor holds clinic, read from the published schedule ("MWF 1:00pm-3:00pm", "TTH 1-3pm / Sat 10:30am"). Empty for on-call or unlisted. */
+export function doctorDays(schedule: string | null | undefined): string[] {
+  if (!schedule) return [];
+  const out = new Set<string>();
+  for (const part of schedule.split(/\/|\band\b/i)) {
+    const p = part.trim();
+    const word = p.match(/^(sun|mon|tue|wed|thu|fri|sat)[a-z]*\b/i);
+    if (word) { out.add(word[1][0].toUpperCase() + word[1].slice(1, 3).toLowerCase()); continue; }
+    const m = p.match(/^([MTWHFSU]+)\s+\d/);
+    const days = m ? expandDayCode(m[1]) : null;
+    if (days) days.forEach((d) => out.add(d));
+  }
+  return WEEK.filter((d) => out.has(d));
+}
+/** How many doctors hold clinic on each weekday, for the "today at PDH" line. */
+export const doctorsPerDay: Record<string, number> = Object.fromEntries(WEEK.map((d) => [d, doctors.filter((x) => doctorDays(x.schedule).includes(d)).length]));
+
+const toMin = (t: string) => { const m = t.match(/(\d+)(?::(\d+))?\s*(AM|PM)/i)!; let h = +m[1] % 12; if (/pm/i.test(m[3])) h += 12; return h * 60 + +(m[2] || 0); };
+const FULL = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+function daysIn(text: string): number[] {
+  const range = text.match(/(\w+day)s?\s+to\s+(\w+day)/i);
+  if (range) { const a = FULL.indexOf(range[1]), b = FULL.indexOf(range[2]); if (a < 0 || b < 0) return []; const out = []; for (let i = a; ; i = (i + 1) % 7) { out.push(i); if (i === b) break; } return out; }
+  return FULL.map((d, i) => (new RegExp(d, 'i').test(text) ? i : -1)).filter((i) => i >= 0);
+}
+/** A service's opening hours as [open, close] minutes per weekday (0 = Sunday), or 'always'.
+    null when the published hours cannot be read with certainty; those services are never shown as "open now". */
+export function serviceWeek(hours: string | null | undefined): 'always' | ([number, number] | null)[] | null {
+  if (!hours) return null;
+  if (/^open 24\/7$/i.test(hours)) return 'always';
+  const parts = [...hours.matchAll(/(\d+(?::\d+)?\s*[AP]M)\s*[–-]\s*(\d+(?::\d+)?\s*[AP]M)\s*\(([^)]+)\)/gi)];
+  if (!parts.length || /:\s/.test(hours.replace(/\d:\d/g, ''))) return null;
+  const week: ([number, number] | null)[] = Array(7).fill(null);
+  for (const p of parts) for (const d of daysIn(p[3])) week[d] = [toMin(p[1]), toMin(p[2])];
+  return week.some(Boolean) ? week : null;
+}
+
 /** schema.org Hospital using confirmed facts only. */
 export function hospitalJsonLd(siteUrl: string) {
   return {

@@ -30,6 +30,13 @@ import { doctors, departments, specializations, site } from '../../lib/data';
             {specializations.map((s) => <option value={s}>{s}</option>)}
           </select>
         </div>
+        <div class="field">
+          <label for="day">Clinic day</label>
+          <select id="day" name="day">
+            <option value="">Any day</option>
+            {[['Mon', 'Monday'], ['Tue', 'Tuesday'], ['Wed', 'Wednesday'], ['Thu', 'Thursday'], ['Fri', 'Friday'], ['Sat', 'Saturday'], ['Sun', 'Sunday']].map(([v, l]) => <option value={v}>{l}</option>)}
+          </select>
+        </div>
         <button class="btn btn-outline" type="reset" id="doc-reset"><Icon name="close" /> Clear</button>
       </form>
 
@@ -45,7 +52,7 @@ import { doctors, departments, specializations, site } from '../../lib/data';
 
   <script is:inline>
     (function () {
-      var q = document.getElementById('q'), dept = document.getElementById('dept'), spec = document.getElementById('spec');
+      var q = document.getElementById('q'), dept = document.getElementById('dept'), spec = document.getElementById('spec'), day = document.getElementById('day');
       var cards = Array.prototype.slice.call(document.querySelectorAll('#doc-list .doctor-card'));
       var count = document.getElementById('doc-count'), empty = document.getElementById('doc-empty');
       var total = cards.length;
@@ -54,12 +61,13 @@ import { doctors, departments, specializations, site } from '../../lib/data';
       function norm(s) { return (s || '').toLowerCase().replace(/[^a-z0-9 ]/g, ' ').trim(); }
       function hit(hay, w) { if (hay.indexOf(w) >= 0) return true; var alts = SYN[w] || SYN[w.replace(/s$/, '')] || []; return alts.some(function (t) { return hay.indexOf(t) >= 0; }); }
       function apply() {
-        var qq = norm(q.value), dv = dept.value, sv = spec.value, shown = 0;
+        var qq = norm(q.value), dv = dept.value, sv = spec.value, yv = day.value, shown = 0;
         cards.forEach(function (c) {
           var hay = norm(c.getAttribute('data-name') + ' ' + c.getAttribute('data-spec') + ' ' + c.getAttribute('data-dept'));
           var ok = (!qq || qq.split(' ').every(function (w) { return hit(hay, w); }))
             && (!dv || c.getAttribute('data-dept') === dv)
-            && (!sv || c.getAttribute('data-spec') === sv);
+            && (!sv || c.getAttribute('data-spec') === sv)
+            && (!yv || (' ' + c.getAttribute('data-days') + ' ').indexOf(' ' + yv + ' ') >= 0);
           c.style.display = ok ? '' : 'none';
           if (ok) shown++;
         });
@@ -72,8 +80,9 @@ import { doctors, departments, specializations, site } from '../../lib/data';
         if (p.get('q')) q.value = p.get('q');
         if (p.get('dept')) dept.value = p.get('dept');
         if (p.get('spec')) spec.value = p.get('spec');
+        if (p.get('day')) day.value = p.get('day');
       } catch (e) {}
-      q.addEventListener('input', apply); dept.addEventListener('change', apply); spec.addEventListener('change', apply);
+      q.addEventListener('input', apply); dept.addEventListener('change', apply); spec.addEventListener('change', apply); day.addEventListener('change', apply);
       document.getElementById('doc-filters').addEventListener('submit', function (e) { e.preventDefault(); apply(); });
       document.getElementById('doc-reset').addEventListener('click', function () { setTimeout(apply, 0); });
       apply();

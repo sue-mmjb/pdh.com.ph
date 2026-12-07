@@ -399,7 +399,20 @@
     "headline": "PDH is a pillar of Trust",
     "text": "For generations, families have relied on Parañaque Doctors Hospital for expert care. Built on trust, compassion, and innovation, we remain steadfast in our commitment to serving, healing, and uplifting our community, where health and family legacies thrive.",
     "source": "Current homepage hero slide",
-    "image": "/photos/pdh-facade.webp"
+    "image": "/photos/pdh-facade.webp",
+    "line": {
+      "before": "Care that feels like",
+      "accent": "home",
+      "source": "PDH's own tagline (site.tagline) and the Why PDH text: 'genuine care that feels like home'."
+    },
+    "greetings": {
+      "_note": "Filipino greetings by time of day, shown above the headline using the visitor-independent Manila clock.",
+      "morning": "Magandang umaga!",
+      "noon": "Magandang tanghali!",
+      "afternoon": "Magandang hapon!",
+      "evening": "Magandang gabi!",
+      "default": "Mabuhay!"
+    }
   },
   "payment": [
     "Cash",

@@ -47,9 +47,14 @@ const p = site.phones;
           <li><a href="/news/">PDH News</a></li>
           <li><a href="/careers/">Careers</a></li>
           <li><a href="/privacy-policy/">Privacy Policy</a></li>
-          <li><a href={site.links.feedback} target="_blank" rel="noopener">How was our service?</a></li>
         </ul>
       </div>
+    </div>
+    <div class="foot-trust">
+      <a class="foot-seal" href="/privacy-policy/" aria-label="Data privacy: PDH is registered with the National Privacy Commission">
+        <img src={site.privacy.npcSeal} alt="National Privacy Commission seal: DPO/DPS registered" width="547" height="955" loading="lazy" decoding="async" />
+      </a>
+      <a class="btn btn-accent btn-lg foot-feedback" href={site.links.feedback} target="_blank" rel="noopener">How Was Our Service?</a>
     </div>
     <div class="legal">
       <span>© {new Date().getFullYear()} {site.name}. All rights reserved.</span>
@@ -62,6 +67,11 @@ const p = site.phones;
   </div>
 </footer>
 <style>
+  .foot-trust { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 28px; margin-top: 36px; padding-top: 28px; border-top: 1px solid rgba(255,255,255,0.18); }
+  .foot-seal { display: block; flex: none; }
+  .foot-seal img { display: block; width: 96px; height: auto; }
+  .foot-feedback { box-shadow: 0 10px 24px rgba(0,0,0,0.22); }
+  .site-footer .foot-trust + .legal { margin-top: 24px; }
   .footer-mark { max-width: var(--max); margin: 32px auto 0; padding: 0 var(--gutter); }
   .footer-mark_img { display: block; width: min(100%, 360px); height: auto; }
 </style>
