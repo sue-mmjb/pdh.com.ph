@@ -52,6 +52,7 @@ const faqs = [
       <div class="cp-hero_copy">
         <p class="eyebrow cp-reveal">Parañaque City · Member of {site.network.name}</p>
         <h1 class="cp-h1 cp-reveal">{site.hero.headline}.</h1>
+        <span class="cp-rule cp-hero_rule cp-reveal" aria-hidden="true"></span>
       </div>
       <div class="cp-hero_cardwrap cp-reveal">
         <div class="cp-hero_card">
@@ -231,7 +232,7 @@ const faqs = [
     <img class="cp-quote_bg" data-parallax="0.2" src="/photos/pdh-facade-800.webp" srcset="/photos/pdh-facade-800.webp 800w, /photos/pdh-facade.webp 1333w" sizes="100vw" alt="" width="1333" height="1080" loading="lazy" decoding="async" />
     <div class="cp-quote_shade" aria-hidden="true"></div>
     <div class="container cp-quote_in">
-      <p class="eyebrow" style="color:var(--pdh-orange)">{site.stories[0].series}</p>
+      <p class="eyebrow" style="color:var(--pdh-orange-text)">{site.stories[0].series}</p>
       <p class="cp-quote">“{site.stories[0].quote}”</p>
       <p class="small" style="opacity:.85">{site.stories[0].by} · <a href={site.stories[0].url} target="_blank" rel="noopener" style="color:inherit">Read the story</a></p>
       <p style="margin:20px 0 0"><a class="btn btn-accent" href="/doctors/"><Icon name="search" /> Find your doctor</a></p>
@@ -265,8 +266,17 @@ const faqs = [
 <script>
   import { gsap } from 'gsap';
   import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  import { heartbeatAll } from '../../scripts/heartbeat';
   const root = document.querySelector('[data-cp]');
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Heading rules: the heart signature line, as wide as the heading's text, under every section heading
+  if (root) {
+    root.querySelectorAll('.cp-h2').forEach((h) => {
+      const r = document.createElement('span'); r.className = 'cp-rule'; r.setAttribute('aria-hidden', 'true');
+      h.insertAdjacentElement('afterend', r);
+    });
+    heartbeatAll('.cp-rule', root);
+  }
   // Video: the Vimeo player is created only when the visitor presses play (dnt=1: no tracking cookies)
   root?.querySelectorAll('[data-cp-video]').forEach((box) => {
     const btn = box.querySelector('.cp-video_btn');
@@ -416,6 +426,8 @@ const faqs = [
   .cp-pills { gap: 8px; max-width: 980px; margin-left: auto; margin-right: auto; }
   .cp-pills a { font-size: 0.86rem; }
   .cp-floor { margin-top: 18px; }
+  :global(.cp-rule) { display: block; height: 48px; width: 128px; max-width: 100%; margin: -16px 0 6px; }
+  .cp-hero_rule { margin: 4px 0 0; }
   .cp-floor { margin-top: 28px; }
   .cp-floor_head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin-bottom: 12px; }
   .cp-floor_blurb { font-size: 0.92rem; color: var(--ink-soft); }
@@ -456,8 +468,9 @@ const faqs = [
   /* Patient story over PDH's own building, which drifts slower than the page; a teal shade keeps the words readable */
   .cp-quote_band { text-align: center; position: relative; overflow: hidden; padding-top: clamp(72px, 9vw, 140px); padding-bottom: clamp(72px, 9vw, 140px); }
   .cp-quote_bg { position: absolute; left: 0; top: -22%; width: 100%; height: 144%; object-fit: cover; object-position: center 40%; pointer-events: none; }
-  .cp-quote_shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(0,72,74,0.9) 0%, rgba(0,72,74,0.74) 45%, rgba(0,72,74,0.92) 100%); }
-  .cp-quote_in { position: relative; text-shadow: 0 2px 20px rgba(0,0,0,0.3); }
+  .cp-quote_shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(135deg, rgba(223,246,245,0.93) 0%, rgba(246,252,251,0.86) 48%, rgba(255,238,220,0.93) 100%); }
+  .cp-quote_in { position: relative; }
+  .cp-quote { color: var(--heading); }
   .cp-quote { font-size: clamp(1.4rem, 1rem + 2vw, 2.6rem); line-height: 1.15; letter-spacing: -0.03em; font-weight: 500; max-width: 26ch; margin: 8px auto 12px; }
   .cp-news { list-style: none; padding: 0; margin: 0; }
   .cp-news li { display: grid; gap: 2px; padding: 12px 0; border-top: 1px solid var(--line); }

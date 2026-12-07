@@ -415,3 +415,46 @@ details.acc .body { padding: 0 16px 16px; color: var(--ink-soft); }
 .kriss-bubble { animation: kriss-float 3.6s ease-in-out infinite; box-shadow: 0 10px 26px rgba(0,60,62,0.28); }
 .kriss-bubble:hover, .kriss-bubble:focus-visible { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) { .kriss-bubble { animation: none; } }
+
+/* Heart signature heading rules (built by src/scripts/heartbeat.ts), restored 9 Dec 2026 at Sue's request:
+   a faint guide line, then the signature writes itself once the rule scrolls into view */
+.cp-rule svg, .page-rule svg { display: block; overflow: visible; }
+.hb-base, .hb-sweep { fill: none; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.hb-base { opacity: 0.4; }
+.hb-sweep { stroke-dashoffset: var(--hb-len, 0); }
+.is-on .hb-sweep { animation: hb-write 5.2s cubic-bezier(.4,.2,.3,1) infinite; }
+@keyframes hb-write {
+  0%   { stroke-dashoffset: var(--hb-len, 0); opacity: 1; }
+  42%  { stroke-dashoffset: 0; opacity: 1; }
+  78%  { stroke-dashoffset: 0; opacity: 1; }
+  92%  { stroke-dashoffset: 0; opacity: 0; }
+  93%  { stroke-dashoffset: var(--hb-len, 0); opacity: 0; }
+  100% { stroke-dashoffset: var(--hb-len, 0); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .hb-sweep, .is-on .hb-sweep { stroke-dashoffset: 0; animation: none; } }
+
+/* ---------- Light ombre palette (9 Dec 2026, Sue) ----------
+   Every band shades from pale PDH teal through near-white to pale PDH orange. The former deep-teal blocks
+   (closing band, patient story, footer) are light too, so their text is navy, not white. */
+:root {
+  --ombre: linear-gradient(135deg, #dff6f5 0%, #f4fbfa 48%, #ffeedc 100%);
+  --ombre-soft: linear-gradient(135deg, #e9f8f7 0%, #f8fcfb 52%, #fff3e6 100%);
+  --ink-on-strong: var(--pdh-navy);
+}
+.section-soft { background: var(--ombre-soft); }
+.section-strong, .site-footer { background: var(--ombre); color: var(--pdh-navy); }
+.section-strong h1, .section-strong h2, .section-strong h3 { color: var(--heading); }
+.section-strong p, .section-strong a { color: var(--pdh-navy); }
+.section-strong .eyebrow { color: var(--pdh-orange-text); }
+.section-strong .btn-outline { color: var(--pdh-teal-deep); }
+.section-strong .btn-outline:hover { background: rgba(0,124,126,0.08); }
+.section-strong .btn-accent, .site-footer .btn-accent { color: var(--pdh-navy); }
+.site-footer h3 { color: var(--heading); }
+.site-footer a { color: var(--pdh-navy); }
+.site-footer li a { text-decoration-color: rgba(16,48,63,0.35); }
+.site-footer .legal { border-top-color: var(--line); opacity: 1; color: var(--ink-soft); }
+/* header and phone bar: a teal ombre, kept deep enough for white labels */
+.site-header .bar { background: linear-gradient(100deg, #007a7d 0%, #00979a 50%, #17a9a5 100%); }
+.bottombar { background: linear-gradient(100deg, #007a7d 0%, #00979a 55%, #17a9a5 100%); }
+.site-nav.open { background: linear-gradient(160deg, #007a7d 0%, #00979a 100%); }
+

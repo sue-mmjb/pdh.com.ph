@@ -20,11 +20,17 @@ const srcset = photo && small !== photo && existsSync(`public${small}`) ? `${sma
     )}
     {eyebrow && <span class="eyebrow">{eyebrow}</span>}
     <h1>{title}</h1>
+    <span class="page-rule" aria-hidden="true"></span>
     {lead && <p class="lead">{lead}</p>}
     <slot />
   </div>
 </section>
+<script>
+  import { heartbeatAll } from '../scripts/heartbeat';
+  heartbeatAll('.page-rule');
+</script>
 <style>
+  .page-rule { display: block; height: 48px; width: 128px; max-width: 100%; margin: -14px 0 4px; }
   /* Phones and tablets: the photo is a banner above the text, never behind it, so signs in the photo cannot cross the words */
   .page-hero_photo { position: relative; overflow: hidden; padding-top: 0; padding-bottom: 28px; }
   .page-hero_bg { display: block; width: 100%; height: 210px; object-fit: cover; pointer-events: none; }

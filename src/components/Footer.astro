@@ -57,7 +57,7 @@ const p = site.phones;
   </div>
   <!-- Closing mark: PDH's own PD+H lettering, cropped from the official logo file -->
   <div class="footer-mark">
-    <img src="/brand/pdh-mark.png" alt="" width="1890" height="840" loading="lazy" decoding="async" class="footer-mark_img" />
+    <span class="footer-mark_plate" aria-hidden="true"><img src="/brand/pdh-mark.png" alt="" width="1890" height="840" loading="lazy" decoding="async" class="footer-mark_img" /></span>
     <div class="foot-corner">
       <a class="btn btn-accent foot-feedback" href={site.links.feedback} target="_blank" rel="noopener">How Was Our Service?</a>
       <a class="foot-seal" href="/privacy-policy/" aria-label="Data privacy: PDH is registered with the National Privacy Commission">
@@ -68,9 +68,7 @@ const p = site.phones;
 </footer>
 <style>
   .foot-corner { display: flex; align-items: flex-end; gap: 18px; margin-left: auto; }
-  /* phones: the round launcher sits in the bottom-right corner, so the group stops short of it */
-  @media (max-width: 899px) { .foot-corner { margin-right: 54px; gap: 12px; } .foot-corner .foot-seal img { width: 72px; } .foot-feedback { white-space: nowrap; } }
-  @media (max-width: 479px) { .foot-corner { flex-direction: column-reverse; align-items: flex-end; } }
+  @media (min-width: 640px) and (max-width: 899px) { .foot-corner { margin-right: 54px; gap: 12px; } .foot-corner .foot-seal img { width: 72px; } }
   .foot-seal { display: block; flex: none; }
   .foot-seal img { display: block; width: 92px; height: auto; }
   .foot-feedback { box-shadow: 0 10px 24px rgba(0,0,0,0.22); }
@@ -78,5 +76,27 @@ const p = site.phones;
   .footer-mark { max-width: var(--max); margin: 32px auto 0; padding: 0 var(--gutter); display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px; }
   /* the launcher floats at the bottom right from 900px up; keep the corner group clear of it */
   @media (min-width: 900px) { .footer-mark { padding-right: calc(var(--gutter) + 170px); } }
-  .footer-mark_img { display: block; width: min(100%, 360px); height: auto; }
+  /* the white PD+H lettering sits on its own teal ombre plate now that the footer itself is light */
+  .footer-mark_plate { display: block; flex: 0 1 auto; max-width: 100%; padding: 18px 22px; border-radius: 20px; background: linear-gradient(120deg, #007f82 0%, #00a3a5 55%, #39bcb6 100%); }
+  .footer-mark_img { display: block; width: 300px; max-width: 100%; height: auto; }
+  /* Phones: the whole footer fits one screen. Two columns, tighter type, and the seal centred over the button */
+  @media (max-width: 639px) {
+    :global(.site-footer) { padding: 22px 0 16px !important; margin-top: 28px !important; font-size: 0.8rem; }
+    :global(.site-footer .grid) { grid-template-columns: 1fr 1fr; gap: 12px 14px; }
+    :global(.site-footer h3) { font-size: 0.72rem !important; margin-bottom: 4px !important; }
+    :global(.site-footer p) { margin: 0 0 4px; line-height: 1.35; }
+    :global(.site-footer li) { margin: 0 !important; line-height: 1.25 !important; }
+    :global(.site-footer li a) { display: inline !important; min-height: 0 !important; overflow-wrap: anywhere; }
+    :global(.site-footer li) { padding: 3px 0; }
+    :global(.site-footer .small) { font-size: 0.74rem; }
+    :global(.site-footer h3[style]) { margin-top: 8px !important; }
+    :global(.site-footer .legal) { margin-top: 12px !important; padding-top: 10px !important; font-size: 0.72rem !important; gap: 2px 12px !important; }
+    .footer-mark { margin-top: 10px; flex-direction: column; align-items: center; gap: 8px; }
+    .foot-corner { flex-direction: row !important; justify-content: center; gap: 14px !important; }
+    .footer-mark_plate { padding: 8px 12px; border-radius: 12px; }
+    .footer-mark_img { width: 84px; }
+    .foot-corner { margin: 0 !important; flex-direction: column !important; align-items: center !important; gap: 8px !important; }
+    .foot-corner .foot-seal img { width: 50px !important; }
+    .foot-feedback { min-height: 40px; padding: 6px 18px; font-size: 0.9rem; }
+  }
 </style>
