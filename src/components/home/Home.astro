@@ -287,8 +287,14 @@ const faqs = [
   import { heartbeatAll } from '../../scripts/heartbeat';
   const root = document.querySelector('[data-cp]');
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // The heart signature line sits under the main headline only (one motif, used sparingly)
-  if (root) heartbeatAll('.cp-rule', root);
+  // The heart signature line sits under the headline and under every section heading (restored, Sue 9 Dec 2026)
+  if (root) {
+    root.querySelectorAll('.cp-h2').forEach((h) => {
+      const r = document.createElement('span'); r.className = 'cp-rule'; r.setAttribute('aria-hidden', 'true');
+      h.insertAdjacentElement('afterend', r);
+    });
+    heartbeatAll('.cp-rule', root);
+  }
   // Today at PDH: pick today's numbers using the clock in Manila, whatever the visitor's own time zone
   const liveEl = root?.querySelector<HTMLElement>('[data-live]');
   if (liveEl) {
