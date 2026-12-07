@@ -1,62 +1,42 @@
 ---
-// KRISS, PDH's AI assistant: the launcher opens Iozera's chatbot (site.links.kriss) inside this panel.
-// The chatbot is a separate app shown in a frame and is loaded only when the visitor opens the panel.
-// The frame is the chat that site.links.kriss itself loads (site.links.krissEmbed); that page wraps it in a
-// fixed 900x500 box on a mock site, which does not fit a panel. "Open in a new tab" goes to the full page.
-// The ER number stays in the panel footer. Decision: Sue, 7 Dec 2026.
+// PDH assistant: the mascot launcher opens the KRISS chat widget (site.links.krissWidget, supplied by Sue
+// on 7 Dec 2026). The widget script is fetched only when the visitor first presses the launcher, so a page
+// on its own loads nothing from outside. The widget's own round bubble is hidden; ours is the only launcher.
 import { site } from '../lib/data';
-import Icon from './Icon.astro';
-import ToConfirm from './ToConfirm.astro';
-const er = site.phones.emergency;
+const w = site.links.krissWidget;
 ---
-<button class="kriss-bubble" type="button" aria-expanded="false" aria-controls="kriss-panel" aria-label="Need help? Chat with the PDH assistant" data-kriss-toggle>
+<button class="kriss-bubble" type="button" aria-label="Need help? Chat with the PDH assistant" data-kriss-toggle
+  data-kriss-script={w.script} data-kriss-id={w.p_id} data-kriss-key={w.p_key}>
   <img class="kriss-face" src="/brand/pdh-mascot-face.webp" alt="" width="192" height="192" decoding="async" />
   <span class="kriss-lbl">Need help?</span>
 </button>
 
-<section class="kriss-panel kriss-chat" id="kriss-panel" hidden aria-labelledby="kriss-title" data-kriss-panel data-kriss-src={site.links.krissEmbed}>
-  <div class="kriss-chat_head">
-    <img class="kriss-chat_face" src="/brand/pdh-mascot-face.webp" alt="" width="192" height="192" decoding="async" />
-    <img class="kriss-chat_logo" src="/brand/pdh-logo-horizontal.png" alt={site.name} width="1925" height="424" decoding="async" />
-    <h2 id="kriss-title" class="visually-hidden">{site.name} assistant</h2>
-    <button class="kriss-close" type="button" aria-label="Close the assistant" data-kriss-close>×</button>
-  </div>
-  <div class="kriss-chat_body" data-kriss-body>
-    <p class="kriss-chat_wait">Opening the assistant…</p>
-  </div>
-  <p class="kriss-chat_foot">
-    <span>For emergencies call <a href={`tel:${er.tel}`}>{er.display}</a>. <ToConfirm note={er.note} /></span>
-    <a href={site.links.kriss} target="_blank" rel="noopener">Open in a new tab</a>
-  </p>
-</section>
-
 <script is:inline>
   (function () {
     var btn = document.querySelector('[data-kriss-toggle]');
-    var panel = document.querySelector('[data-kriss-panel]');
-    var close = document.querySelector('[data-kriss-close]');
-    if (!btn || !panel) return;
-    var loaded = false;
-    function setOpen(open) {
-      panel.hidden = !open;
-      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      document.documentElement.classList.toggle('kriss-open', open);
-      // The assistant is loaded only when the visitor opens it, never with the page
-      if (open && !loaded) {
-        loaded = true;
-        var f = document.createElement('iframe');
-        f.src = panel.getAttribute('data-kriss-src');
-        f.title = 'PDH assistant';
-        f.className = 'kriss-chat_frame';
-        f.setAttribute('allow', 'microphone; clipboard-write');
-        var body = panel.querySelector('[data-kriss-body]');
-        f.addEventListener('load', function () { var w = body.querySelector('.kriss-chat_wait'); if (w) w.remove(); });
-        body.appendChild(f);
-      }
-      if (open) { close ? close.focus() : panel.focus(); } else { btn.focus(); }
+    if (!btn) return;
+    var state = 'idle', label = btn.querySelector('.kriss-lbl'), text = label ? label.textContent : '';
+    function box() { return document.getElementById('cgptcb-chat-box-container'); }
+    function isOpen() { var b = box(); if (!b) return false; var cs = getComputedStyle(b); return cs.display !== 'none' && cs.visibility !== 'hidden' && +cs.opacity > 0 && b.getBoundingClientRect().height > 40; }
+    function show(tries) {
+      try { window.Kriss.show(); } catch (e) {}
+      // the widget fetches its settings after init, so the first show can come too early: try again briefly
+      if (!isOpen() && tries > 0) return setTimeout(function () { show(tries - 1); }, 300);
+      state = 'ready'; btn.removeAttribute('aria-busy'); if (label) label.textContent = text;
     }
-    btn.addEventListener('click', function () { setOpen(panel.hidden); });
-    close && close.addEventListener('click', function () { setOpen(false); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) setOpen(false); });
+    function fail() { state = 'idle'; btn.removeAttribute('aria-busy'); if (label) label.textContent = text; }
+    btn.addEventListener('click', function () {
+      if (state === 'loading') return;
+      if (state === 'ready') { if (isOpen()) { try { window.Kriss.hide(); } catch (e) {} } else { show(3); } return; }
+      state = 'loading'; btn.setAttribute('aria-busy', 'true'); if (label) label.textContent = 'Opening…';
+      var s = document.createElement('script');
+      s.src = btn.getAttribute('data-kriss-script');
+      s.onload = function () {
+        try { window.Kriss.init({ p_id: btn.getAttribute('data-kriss-id'), p_key: btn.getAttribute('data-kriss-key') }); } catch (e) { return fail(); }
+        show(30);
+      };
+      s.onerror = fail;
+      document.head.appendChild(s);
+    });
   })();
 </script>
